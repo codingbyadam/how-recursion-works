@@ -1,0 +1,616 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Recursion: Ask the Line</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"><style>:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121318);--ink:light-dark(#16171d,#eceef4);--mut:light-dark(#5d6170,#a4a9b8);--ask:light-dark(#e2511f,#ff7d4f);--ans:light-dark(#2140cc,#8199ff);--bad:light-dark(#c4262e,#ff6f75);--ok:light-dark(#11784a,#4fd18b);--pan:light-dark(#f3f4f8,#1b1d25);--rule:light-dark(#dcdfe8,#2f323d);--stage:light-dark(#fff3ec,#1f1712);--fig:light-dark(#c3c7d2,#4a4e5c);--code:#12141c;--codeink:#e6e8f0}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}*{box-sizing:border-box;min-width:0}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.5 Lexend,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}h2{font-size:clamp(24px,6vw,32px);line-height:1.08;letter-spacing:-.02em;margin:0}p{margin:.4em 0;max-width:66ch}code,pre{font-family:"JetBrains Mono",ui-monospace,monospace}button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:manipulation}button:focus-visible{outline:3px solid var(--ans);outline-offset:2px}button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}button:disabled{opacity:.4;cursor:default}.pad{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.wrap{max-width:1100px;margin:0 auto}.screen[hidden]{display:none}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}.swap{display:grid;justify-items:end}.swap>em{grid-area:1/1}.swap .wt{animation:wtout .2s linear forwards}@keyframes wtout{to{opacity:0}}.swap .rv{color:var(--ans);font-weight:700;animation:rvin .3s ease-out both}@keyframes rvin{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}.lead code{font-family:"JetBrains Mono",monospace;font-size:.82em;background:var(--pan);padding:1px 5px;border-radius:5px;font-weight:500}#rcard[hidden],.ruses[hidden]{display:none}.ruses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.ruses li{border:1.5px solid var(--rule);border-radius:12px;padding:12px;font-size:14px;color:var(--mut);line-height:1.35;animation:pop .35s ease-out backwards}.ruses li:nth-child(2){animation-delay:.12s}.ruses li:nth-child(3){animation-delay:.24s}.ruses li:nth-child(4){animation-delay:.36s}.ruses b{display:block;color:var(--ink);font-size:15px;margin-bottom:3px}.pool .blk{background:var(--code);color:#d4d4d4;border:1.5px solid #3a3f4f;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.18)}.pool .blk:hover:not(:disabled){border-color:#ff9a75}.pool .blk.used{opacity:.25}.screen.pad:not(#s-intro){padding-top:20px!important;padding-bottom:20px!important}.linescr{background:none!important;min-height:0!important}.lead,.lead0.lead,.plead.lead,.exscr .story.lead,.exscr.part-ask .story.lead,.exscr.part-code .story.lead{font-size:clamp(19px,5vw,23px)!important;font-weight:600!important;line-height:1.32!important;letter-spacing:-.01em;margin:0 0 16px!important;max-width:none!important;color:var(--ink)}.lead b{font-weight:700}.lead0.lead p{margin:0}.lead0 .l2{color:var(--ink)!important}.plead.lead{min-height:0!important}.code,.pcard,.cpanel{font-size:13px!important}@media(orientation:landscape) and (max-height:520px){.lead,.lead0.lead,.plead.lead,.exscr .story.lead{font-size:17px!important;margin-bottom:10px!important}.screen.pad:not(#s-intro){padding-top:12px!important}.kick{margin-bottom:4px}}.code,.code *,.pcard,.pcard *,.cpanel,.cpanel *,.ppiece,.ppiece *,.blk,.blk *,.fnc,.fnc *,.lead code,#hintBody code,.out code{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}.exscr.part-code .story.lead{display:none}.code{font-size:12.5px!important;line-height:1.45!important}.code .cl{min-height:1.45em!important}.pool .blk{min-height:34px!important;padding:3px 9px!important;font-size:12.5px!important}.pool{gap:6px!important}.donescr .parts>div{padding:10px 14px!important}.donescr .parts h3{margin:0 0 2px!important;font-size:17px}.donescr .parts p{margin:0!important;font-size:15px}.donescr .parts{gap:8px!important;margin:6px 0!important}.donescr p{margin:6px 0}.out{margin-top:8px!important;padding:10px 12px!important}.out p{font-size:14.5px!important}.pwhy{padding:8px 11px!important;font-size:14px!important;margin-bottom:8px!important}#rstack .fr2{padding:3px 10px!important}#codeCol{position:relative}.hint{border:0!important;background:none!important;margin:0!important}.hint summary{position:absolute;top:7px;right:7px;z-index:3;min-height:30px!important;padding:0 11px 0 6px!important;border-radius:15px;background:#2c3042;color:#e6e8f0;font-size:13px!important;font-weight:600;border:0!important;gap:6px!important}.hint summary::before{width:18px!important;height:18px!important;font-size:11px!important;background:#e6e8f0!important;color:#1e2130!important}.hint[open] summary{background:#ff7d4f;color:#1b0f08}.hint[open] #hintBody{border:1.5px solid var(--rule);border-radius:12px;background:var(--pan);margin:0 0 8px;padding:12px 14px!important;padding-top:44px!important}.exscr.part-code .story.lead{font-size:17px!important;margin-bottom:10px!important}.stackbox.over .frames2{max-height:150px!important}@media (orientation:portrait),(max-width:639px){#s-line .wrap{display:flex;flex-direction:column;height:calc(var(--vh,100svh) - var(--chrome,124px) - 40px)}#s-line .lgrid{flex:1;min-height:0;display:flex;flex-direction:column}#s-line .scol{flex:1;min-height:0;display:flex;flex-direction:column}#s-line .scene{flex:1;min-height:110px;height:0;max-height:none}#s-line .cpanel{flex:none}}.code{line-height:1.5!important;padding:10px 12px!important}.code .cl{min-height:1.5em!important}.pool{margin-top:12px!important;gap:8px!important}.pool .blk{min-height:40px;padding:5px 11px}.exscr.running .pool,.exscr.running #hint{display:none!important}.fr2{padding:4px 10px!important}.frames2{gap:4px!important}.stackbox{min-height:0!important;padding:8px 12px!important}.stackbox h4{margin:0 0 6px!important}.donescr .finalpts{margin:2px 0 6px}</style></head><body><style>.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top)}.barin{display:flex;align-items:center;gap:12px;height:52px}.brand{display:none;font-weight:700;white-space:nowrap}@media(min-width:1500px){.brand{display:block}}.prog{display:flex;justify-content:space-between;flex:1;gap:4px}.prog button{flex:1 1 0;max-width:48px;padding:0;border:0;background:none;display:grid;place-items:center}.prog b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--rule);font-size:13px}.prog span{display:none}.prog .on b{background:var(--ink);color:var(--bg);border-color:var(--ink)}.prog .ok b{background:var(--ok);border-color:var(--ok);color:var(--bg)}.prog .on.ok b{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ok)}.score{flex:none;display:inline-flex;align-items:baseline;gap:3px;background:#ffd84a;color:#2b2200;border-radius:16px;padding:4px 10px;font-size:13px;font-weight:500;white-space:nowrap}.score b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.score.bump{animation:bump .5s ease}@keyframes bump{40%{transform:scale(1.25)}}.flypts{position:fixed;z-index:20;pointer-events:none;background:#ffd84a;color:#2b2200;font-weight:700;font-size:20px;border-radius:14px;padding:4px 12px;box-shadow:0 6px 18px rgba(0,0,0,.18);transition:transform .8s cubic-bezier(.5,-0.2,.3,1),opacity .3s ease .65s}.ptsline{display:inline-block;background:#ffd84a;color:#2b2200;font-weight:700;border-radius:10px;padding:1px 8px;margin-left:6px;font-size:14px;animation:pop .4s ease-out}.prog b{width:26px;height:26px;font-size:12px}.nav{position:sticky;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--rule);padding-bottom:env(safe-area-inset-bottom)}.navin{display:flex;align-items:center;gap:10px;padding-block:10px}.navin .where{flex:1;text-align:center;color:var(--mut);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.navin .pri{min-width:44%;min-height:50px;font-size:17px}#gBack{min-height:50px}main{min-height:calc(var(--vh,100svh) - var(--chrome,124px))}@media(min-width:900px){.prog{flex:none;margin-left:auto;gap:6px}.prog button{flex:none;max-width:none;padding:0 12px 0 5px;border:1.5px solid var(--rule);border-radius:22px;display:inline-flex;align-items:center;gap:8px}.prog b{width:24px;height:24px;font-size:12px}.prog span{display:inline;font-size:14px}.prog .on{border-color:var(--ink)}.navin .pri{min-width:240px}}@media(orientation:landscape) and (max-height:520px){.barin{height:44px}.prog b{width:26px;height:26px}.navin{padding-block:6px}.navin .pri,#gBack{min-height:44px}main{min-height:calc(var(--vh,100svh) - var(--chrome,104px))}}</style><header class="bar"><div class="barin pad wrap"><span class="brand">Recursion: ask the line</span><nav class="prog" id="prog" aria-label="Lesson steps"></nav><span class="score" id="score" aria-live="polite"><b id="scoreN">0</b> pts</span></div></header><main><style>.intro{padding-top:22px;padding-bottom:22px}.land{min-height:calc(var(--vh,100svh) - var(--chrome,124px) - 46px);display:grid;align-content:center}.intro h1{font-size:min(clamp(48px,14vw,96px),15svh);line-height:.98;letter-spacing:-.03em;margin:0;max-width:9ch}.intro .lead{font-size:18px}.parts{display:grid;gap:10px}.parts div{border-radius:14px;padding:14px 16px;background:var(--pan)}.parts h3{margin:0 0 2px;font-size:18px}.parts small{color:var(--mut);font-size:14px;font-weight:400}@media(min-width:640px){.parts{grid-template-columns:1fr 1fr}}.linescr{background:var(--stage);padding-top:12px;padding-bottom:12px;min-height:calc(100svh - 124px)}.lgrid{display:grid;gap:10px}.cpanel{background:var(--code);color:var(--codeink);border-radius:14px;padding:10px 12px;min-height:64px;font-family:"JetBrains Mono",monospace;font-size:12.5px;line-height:1.5;transition:opacity .4s ease,transform .4s ease}.cpanel .ttl{font-family:Lexend,sans-serif;font-size:12.5px;color:#9aa0b4;margin-bottom:4px}.cpanel .empty{font-family:Lexend,sans-serif;color:#9aa0b4;font-size:13.5px}.crow{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 8px;padding:3px 6px;border-radius:7px;margin-bottom:3px;border-left:3px solid transparent}.crow b{font-family:Lexend,sans-serif;font-weight:500;font-size:12.5px;color:#c7cbd8}.crow .c2{grid-column:2;color:#aab0c2;white-space:pre}.crow.ask{background:rgba(255,125,79,.2);border-left-color:#ff7d4f}.crow.wait{opacity:.75}.crow.ret,.crow.brk{background:rgba(129,153,255,.22);border-left-color:#8199ff}.crow.ret .c2,.crow.brk .c2{color:#c9d2ff}.crow .cb{color:#fff!important}.crow.new,.fnc.new{animation:pop .35s ease-out}.crow .cn,.crow .cb{justify-self:start;border-radius:5px;padding:0 5px;margin:1px 0;transition:transform .75s cubic-bezier(.3,.7,.3,1),opacity .35s ease .5s}.cpanel.merging .crow .cn{opacity:0}.cpanel.merging .crow .cb{opacity:.15}.crow .cn{box-shadow:inset 0 0 0 1.5px #8fa2ff}.crow .cb{box-shadow:inset 0 0 0 1.5px #ff9a75}.crow .cb.pop{animation:pop .35s ease-out}.cpanel{position:relative}.cpanel.merging .crow{background:transparent!important;border-left-color:transparent!important;transition:background .3s}.cpanel.merging .crow b,.cpanel.merging .crow .hd1,.cpanel.merging>.ttl{opacity:0;transition:opacity .3s}.cpanel.merged .crow .cn,.cpanel.merged .crow .cb{opacity:0}.mergeov{position:absolute;left:12px;right:12px;top:10px;opacity:0;transition:opacity .3s;pointer-events:none}.fnc .fb,.fnc .fl{border-radius:6px;margin:2px 0}.fnc .fb{box-shadow:inset 0 0 0 1.5px #ff9a75}.fnc .fl{box-shadow:inset 0 0 0 1.5px #8fa2ff}.fnc .tg.tb{color:#ffb59a}.fnc .tg.tl{color:#b9c6ff}.crow{transition:transform .45s ease,opacity .45s ease}.crow.go{opacity:0}.fnc div{white-space:pre;padding:0 4px;border-radius:5px}.fnc{border-radius:7px;padding:4px 4px 2px}.fnc div{color:#e6e8f0}.fnc .tg{font-family:Lexend,sans-serif;font-size:12px;margin:1px 0 4px 4px;display:block}.fnc .tg{color:#c9d2ff}.scene{width:100%;max-width:560px;margin:0 auto;display:block;overflow:visible}.pp{transition:transform .7s cubic-bezier(.3,.7,.3,1)}.pp .bd{transition:fill .3s}.pp[data-st=idle] .bd{fill:var(--fig)}.pp[data-st=ask] .bd{fill:var(--ask)}.pp[data-st=wait] .bd{fill:var(--ink)}.pp[data-st=done] .bd{fill:var(--ans)}.bub{animation:pop .3s ease-out}.linecap{font-size:17px;font-weight:600;margin:8px 0 0;text-align:center}.lead0{font-size:clamp(22px,6vw,30px);font-weight:500;line-height:1.25;letter-spacing:-.01em;margin:10px 0 18px;max-width:24ch}.lead0[hidden],.cpanel[hidden],.linecap[hidden],.lead0 .l2[hidden],.lead0 p[hidden]{display:none}.lead0 p{margin:0 0 .5em;max-width:none}.lead0 .l2{color:var(--ask);animation:pop .35s ease-out}.lgrid.solo{grid-template-columns:minmax(0,1fr)!important}@keyframes pop{from{opacity:0;transform:translateY(4px)}}@media(orientation:landscape) and (min-width:640px),(min-width:900px){.lgrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:start}.lgrid .scol{order:2}}@media(orientation:landscape) and (max-height:520px){.lead0{font-size:16px;max-width:none;margin:2px 0 4px}.lead0 p{margin:0 0 .3em}.linescr.intro .scene{max-height:175px}.scene{max-height:205px}.scol{display:flex;flex-direction:column}.linecap{order:-1;min-height:0;font-size:15px;margin:0 0 4px}.linescr{padding-top:8px}}</style><section class="screen intro pad" id="s-intro"><div class="wrap land"><h1>How recursion works</h1></div></section><section class="screen linescr pad" id="s-line" hidden><div class="wrap"><p class="kick">The line</p><div class="lead0 lead" id="lead0"><p id="lead1">We can use recursion to count how many people are in this line, even if we can only see the person right in front of us.</p><p class="l2" id="lead2" hidden>Let's role-play the flow.</p></div><div class="lgrid" id="lgrid"><div class="cpanel" id="cpanel"></div><div class="scol"><svg class="scene" id="scene" viewBox="0 0 360 300" role="img" aria-label="A line of people seen from behind"></svg><p class="linecap" id="cap" aria-live="polite"></p><div class="dbg line" id="ldbg" hidden><button id="lBack" aria-label="Step back">‹ Back</button><span id="lPos"></span><button id="lStep" class="go">Step ›</button><button id="lCont" aria-label="Play">Play ▶</button></div></div></div></div></section><style>.exscr{padding-top:14px;padding-bottom:28px}.exscr.part-ask #codeCol{display:none!important}.exscr.part-code .story{font-size:16.5px;margin:4px 0 8px}.exscr.part-ask .story{font-size:19px;line-height:1.4;margin:10px 0 14px}.exscr.part-ask .ex{grid-template-columns:minmax(0,1fr)!important}.exscr.part-code .pic{height:var(--ch)!important}.story{margin:6px 0 10px}.ex{display:grid;gap:14px}.pic{position:relative;height:220px}.pic>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.pic .fcf{animation:fcf .45s both}@keyframes fcf{0%,100%{opacity:0}10%,85%{opacity:1}}.pic .fcl{animation:fcl .3s both;transform-box:fill-box;transform-origin:center}@keyframes fcl{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}.pic .lvflash{animation:lvflash .5s both}@keyframes lvflash{0%{opacity:0}35%{opacity:.25}100%{opacity:0}}.pic .lvin{animation:lvin .4s ease-out both;transform-box:view-box}@keyframes lvin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}.pic .fhold{animation:fhold .85s both}@keyframes fhold{0%,90%{opacity:1}100%{opacity:0}}.pic .ffly{animation:ffly .8s ease-in-out both}@keyframes ffly{from{transform:translate(var(--fx),var(--fy));opacity:1}75%{opacity:1}to{transform:none;opacity:0}}.pic .ifade{animation:ifade .4s both}@keyframes ifade{from{opacity:0}to{opacity:1}}.pic .hop{animation:hop .6s cubic-bezier(.3,.7,.3,1);transform-box:view-box}@keyframes hop{0%{transform:translate(var(--dx),18px) scale(.4);opacity:0}55%{transform:translate(calc(var(--dx) * .35),-34px) scale(1);opacity:1}100%{transform:none;opacity:1}}.stackbox[hidden],.out[hidden]{display:none}.out{border-radius:14px;padding:12px 14px;border:2px solid var(--rule);margin-top:10px}.out.good{border-color:var(--ok)}.out.bad{border-color:var(--bad)}.out h3{margin:0 0 4px;font-size:18px}.out.good h3{color:var(--ok)}.out.bad h3{color:var(--bad)}.out p{margin:.25em 0;font-size:15px}.out .ck{font-size:14px;color:var(--mut)}.code{background:var(--code);color:var(--codeink);border-radius:14px;padding:12px;margin:0;font-size:13px;line-height:1.7;overflow-x:auto;white-space:pre}.dbg[hidden]{display:none!important}.dbg{position:sticky;bottom:8px;z-index:4;display:flex;align-items:center;gap:6px;margin:8px 0 0;padding:6px;border-radius:12px;background:#1e2130;box-shadow:0 4px 14px rgba(0,0,0,.25)}.dbg button{min-height:40px;border:0;border-radius:9px;background:#2c3042;color:#e6e8f0;font:inherit;font-size:14px;padding:0 12px;white-space:nowrap}.dbg button.go{background:#ff7d4f;color:#1b0f08;font-weight:600}.dbg button:disabled{opacity:.35}#dPos,#lPos{flex:1;text-align:center;font-size:12.5px;color:#a4a9b8;white-space:nowrap}.dbg.line{position:static;margin:10px 0 0}.hint{margin:0 0 10px;border:1.5px solid var(--rule);border-radius:12px;background:var(--pan)}.hint summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;font-weight:600;font-size:15px;list-style:none}.hint summary::-webkit-details-marker{display:none}.hint summary::before{content:"?";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;flex:none}.hint[open] summary{border-bottom:1px solid var(--rule)}#hintBody{padding:10px 14px 12px;font-size:15px;line-height:1.5}#hintBody p{margin:0 0 8px}#hintBody p:last-child{margin:0}#hintBody code{font-size:13.5px;background:var(--bg);padding:1px 5px;border-radius:5px}.running .hint{display:none}.code .cm,.cpanel .cm,.pcard .cm{color:#6a9955}.py-k{color:#c586c0}.py-d{color:#569cd6}.py-f{color:#dcdcaa}.py-v{color:#9cdcfe}.py-s{color:#ce9178}.py-n{color:#b5cea8}.code,.pcard,.fnc div{color:#d4d4d4}.code .cl{display:block;min-height:1.7em;margin:0 -12px;padding:0 9px;border-left:3px solid transparent;transition:background .2s}.code .cl.tr-ask{background:rgba(255,125,79,.09)}.code .cl.tr-ans{background:rgba(129,153,255,.1)}.code .cl.hl-ask{background:rgba(255,125,79,.34);border-left-color:#ff7d4f}.code .cl.hl-ans{background:rgba(129,153,255,.36);border-left-color:#8199ff}.code .ann{display:block;color:#ffd2c2;animation:pop .25s ease-out}.code .cl.hl-ans .ann{color:#d6ddff}.slotb{display:inline-block;vertical-align:top;min-width:6ch;min-height:1.7em;padding:0 8px;border-radius:7px;border:1.5px dashed #6d7286;background:transparent;color:inherit;font:inherit;line-height:1.6;text-align:left;white-space:pre}.slotb.empty{color:#8a90a6}.slotb.full{border:1.5px solid #ff9a75;background:rgba(255,125,79,.18)}.slotb.line{display:block;width:100%;min-height:1.9em;margin:2px 0}.slotb.next{border-color:#ff9a75}.pool{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:flex-start}.blk{font-family:"JetBrains Mono",monospace;font-size:13.5px;min-height:44px;min-width:48px;padding:6px 12px;border-radius:10px;background:var(--pan);border:1.5px solid var(--rule);text-align:left;white-space:pre;line-height:1.5}.blk:hover:not(:disabled){border-color:var(--ask)}.blk.used{opacity:.3}@media(orientation:landscape) and (min-width:640px),(min-width:900px){.ex{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}.ex .left{position:sticky;top:60px}.exscr.part-code:not(.running) .left{display:block}.exscr.part-ask .left{max-width:620px}.exscr.part-ask .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:24px;align-items:start}.exscr.part-ask h2{grid-column:1}.exscr.part-ask .story{grid-column:1;font-size:17px}.exscr.part-ask .ex{grid-column:2;grid-row:1 / span 3}}@media(orientation:landscape) and (max-height:520px){.scene{max-height:calc(100svh - 120px)!important}.linescr.intro .scene{max-height:calc(100svh - 190px)!important}.exscr.part-code h2{font-size:20px}.exscr.part-code .job{display:none}.exscr.part-code .pic{height:165px!important}.exscr.part-code .narr{min-height:0}.lp svg{width:28px;height:36px}.lp .who{font-size:12px}.linescr{padding-top:10px}.pic{height:180px}.exscr{padding-top:8px}.story{font-size:15px}}</style><section class="screen exscr pad" id="s-ex" hidden><div class="wrap"><p class="kick" id="exTitle"></p><p class="story lead" id="exStory"></p><div class="ex"><div class="left"><div class="pic"><svg id="pic" role="img" aria-label="Picture of this problem"></svg></div><div class="out" id="out" hidden></div></div><div id="codeCol"><div class="vt" id="vt" hidden><button data-v="py"></button></div><details class="hint" id="hint"><summary>Hint</summary><div id="hintBody"></div></details><pre class="code" id="code"></pre><div class="dbg" id="dbg" hidden><button id="dBack" aria-label="Step back">‹ Back</button><span id="dPos"></span><button id="dStep" class="go">Step ›</button><button id="dCont" aria-label="Play">Play ▶</button></div><div class="pool" id="pool"></div></div></div></div></section><style>.partscr{padding-top:16px;padding-bottom:20px}.plead{font-size:clamp(19px,5vw,24px);font-weight:500;line-height:1.3;margin:0 0 14px;min-height:3.9em}.plead b{font-weight:700}.pgrid{display:grid;gap:16px}.pcard{background:var(--code);color:var(--codeink);border-radius:14px;padding:12px 12px 14px;font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.6}.pcard .ttl{font-family:Lexend,sans-serif;font-size:12.5px;color:#9aa0b4;margin-bottom:6px}.pslot{white-space:pre;border-radius:8px;padding:4px 8px;margin:6px 0 2px;min-height:2.1em;transition:opacity .3s}.pslot.empty{border:1.5px dashed #5c6276;color:#7d8399;font-family:Lexend,sans-serif;font-size:13px;display:flex;align-items:center;min-height:3em}.pslot.empty.want{border-color:#ff9a75;color:#ffb59a}.pslot.empty.hot{background:rgba(255,125,79,.18);border-style:solid}.ptray{display:flex;flex-direction:column;gap:10px}#s-parts{user-select:none;-webkit-user-select:none}.pmsg{margin:0 0 10px!important}.ptrayh{margin:0;font-size:14px;color:var(--mut)}.ppiece{font-family:"JetBrains Mono",monospace;font-size:13.5px;line-height:1.6;white-space:pre;text-align:left;background:var(--code);color:#d4d4d4;border:1.5px solid #3a3f4f;border-radius:10px;padding:10px 14px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;box-shadow:0 2px 6px rgba(0,0,0,.18)}.ppiece.lifted{opacity:.3}.ppiece:disabled{cursor:default;opacity:.85}.ppiece.ghost{position:fixed;z-index:50;pointer-events:none;cursor:grabbing;box-shadow:0 10px 24px rgba(0,0,0,.35);transform:rotate(-1.5deg)}.pmsg{margin:10px 0 0;font-size:14.5px;color:var(--bad)}.pmsg[hidden]{display:none}.ppiece.sel{border-color:#ff9a75;box-shadow:0 0 0 3px rgba(255,125,79,.35)}.pwhy{margin:0 0 10px;padding:10px 12px;border-radius:10px;font-size:14.5px;line-height:1.45;animation:pop .3s ease-out backwards}.pwhy.base{background:rgba(255,125,79,.12);border:1.5px solid #ff9a75}.pwhy.rec{background:rgba(129,153,255,.13);border:1.5px solid #8fa2ff}.pslot.base.full{box-shadow:inset 0 0 0 1.5px #ff9a75;background:rgba(255,125,79,.12)}.pslot.rec.full{box-shadow:inset 0 0 0 1.5px #8fa2ff;background:rgba(129,153,255,.13)}.pslot.drop{animation:drop .55s cubic-bezier(.3,.7,.3,1)}@keyframes drop{from{transform:translateY(-26px) scale(.96);opacity:0}}.ptag{font-family:Lexend,sans-serif;font-size:12.5px;margin:0 0 2px 2px}.ptag.b{color:#ffb59a}.ptag.r{color:#b9c6ff}.stackbox{border:1.5px solid var(--rule);border-radius:14px;padding:10px 12px;min-height:140px;position:relative;overflow:hidden}.stackbox h4{margin:0 0 8px;font-size:14px;font-weight:500;color:var(--mut)}.frames2{display:flex;flex-direction:column-reverse;gap:5px}.fr2{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid var(--rule);border-radius:9px;padding:6px 10px;font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--bg);animation:pop .3s ease-out backwards}.fr2 em{font-style:normal;font-family:Lexend,sans-serif;font-size:12.5px;white-space:nowrap;color:var(--mut)}.fr2.base{border-color:var(--ask)}.fr2.base em{color:var(--ask);font-weight:600}.fr2.ret em{color:var(--ans);font-weight:700}.fr2.bad{border-color:var(--bad)}.fr2 em.v{animation:pop .3s ease-out backwards}.overflow{margin-top:8px;border-radius:10px;background:var(--bad);color:#fff;padding:8px 12px;font-family:"JetBrains Mono",monospace;font-size:13px;animation:pop .35s ease-out backwards}.stackbox.over .frames2{max-height:260px;overflow:hidden;mask-image:linear-gradient(to bottom,transparent,#000 30%)}@media(min-width:760px),(orientation:landscape) and (min-width:600px){.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}</style><section class="screen partscr pad" id="s-rec" hidden><div class="wrap"><p class="kick">What is recursion?</p><p class="lead" id="rlead"></p><div class="pgrid"><div class="pcard" id="rcard"></div><ul class="ruses" id="ruses" hidden><li><b>Things inside things</b>folders, menus, replies to replies</li><li><b>Paths that branch</b>mazes, family trees, game moves</li><li><b>Chains and lists</b>work through one item, then the rest</li><li><b>Splitting in half</b>sorting and searching big lists</li></ul><div class="stackbox" id="rstack" hidden><h4>The calls</h4><div class="frames2" id="rframes"></div><div id="rover"></div></div></div></div></section><section class="screen partscr pad" id="s-parts" hidden><div class="wrap"><p class="kick">Check your understanding <span class="worthchip" id="pWorth"></span></p><p class="plead lead" id="plead"></p><div class="pgrid"><div class="pcard" id="pcard"></div><div><p class="pmsg" id="pmsg" hidden></p><div class="ptray" id="ptray"></div></div></div></div></section><style>.quizscr{padding-top:22px;padding-bottom:22px}.kick{font-size:14px;color:var(--mut);margin:0 0 8px;font-weight:500;line-height:1.5}.qopts{display:grid;gap:10px;max-width:640px}.qopts button{text-align:left;min-height:52px;padding:10px 14px;font-size:16px;line-height:1.35;border-radius:14px}.qopts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}.qopts button.right:disabled{opacity:1;color:var(--ink)}.qopts button.wrong:disabled{opacity:.85}.qopts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--bg));opacity:.85}.quizscr .out{max-width:640px}</style><section class="screen quizscr pad" id="s-quiz" hidden><div class="wrap"><p class="kick">Check your understanding <span class="worthchip" id="qWorth"></span></p><p class="lead" id="qText"></p><div class="qopts" id="qOpts"></div><div class="out" id="qOut" hidden></div></div></section><style>.donescr{padding-top:22px;padding-bottom:22px}.worthchip{display:inline-block;vertical-align:middle;background:#ffd84a;color:#2b2200;border-radius:10px;padding:2px 9px;font-size:14px;font-weight:700;letter-spacing:0;margin-left:6px}.worthchip.got{background:var(--pan);color:var(--ok)}.finalpts{display:inline-block;background:#ffd84a;color:#2b2200;border-radius:12px;padding:6px 14px;font-weight:700;font-size:18px;margin:8px 0}.parts{display:grid;gap:10px;margin-top:14px}.parts div{border-radius:14px;padding:14px 16px;background:var(--pan)}.parts h3{margin:0 0 2px;font-size:18px}.parts small{color:var(--mut);font-size:14px}@media(min-width:640px){.parts{grid-template-columns:1fr 1fr}}</style><section class="screen donescr pad" id="s-done" hidden><div class="wrap"><p class="kick">Done</p><p class="lead">You built it</p><p class="finalpts" id="finalPts"></p><p>Every problem used the same two parts.</p><div class="parts"><div><h3>The break <small>base case</small></h3><p>When the problem is tiny, answer right away without asking anyone.</p></div><div><h3>The logic <small>recursive case</small></h3><p>Ask a smaller copy of the same question, then add your piece on the way back.</p></div></div><p style="margin-top:14px">Recursion fits best when a problem holds smaller copies of itself: dolls inside dolls, folders inside folders, paths that split into more paths.</p><button id="bAgain" style="margin-top:8px">Start over</button></div></section></main><footer class="nav"><div class="navin pad wrap"><button id="gBack">Back</button><span class="where" id="where"></span><button id="gNext" class="pri">Next</button></div></footer><script type="application/json" id="levels">[{"id":"dolls","pic":"dolls","name":"Russian dolls","story":"How many Russian dolls are there?","fname":"count_dolls","code":"def count_dolls(doll):\n    # The break: nothing inside\n    if doll is None:\n        return [[0]]\n\n    # The logic: me + the dolls inside me\n    return 1 + count_dolls(doll[\"inside\"])","answer":[0],"done":"The empty space inside Tiny answers 0. Then each doll adds itself on the way back: 1, 2, 3, 4.","blocks":[{"t":"0"},{"t":"1","why":"That counts the empty space inside Tiny as a doll, so Big says 5."},{"t":"count_dolls(doll)","why":"The empty space asks about itself again, forever. A break has to answer without asking anyone."}]},{"id":"folders","pic":"folders","name":"Folders","story":"How big is the Home folder, with everything inside it?","fname":"folder_size","code":"def folder_size(folder):\n    my_files = sum(folder[\"files\"])\n\n    # The break: no folders inside\n    if folder[\"inside\"] == []:\n        return my_files\n\n    # The logic: my files + folders inside\n    total = my_files\n    for inner in folder[\"inside\"]:\n        total = total + [[0]]\n    return total","answer":[2],"done":"Each folder counted its own files, asked the folders inside it, and added up what came back.","blocks":[{"t":"folder_size(folder)","why":"That asks the same folder again, so it never gets smaller and never stops."},{"t":"sum(inner[\"files\"])","why":"That only counts the files right inside each folder. Trip, inside Photos, never gets opened."},{"t":"folder_size(inner)"}]},{"id":"maze","pic":"maze","name":"Maze","story":"Find the exit.","fname":"find_exit","code":"def find_exit(spot):\n    # The break: on the exit\n    if spot[\"exit\"]:\n        return [spot[\"name\"]]\n\n    # The logic: try each path\n    for next_spot in spot[\"paths\"]:\n        route = find_exit(next_spot)\n        if route is not None:\n            return [[0]]\n\n    # every path failed\n    return None","answer":[0],"done":"A's paths were dead ends, so it went back and tried B. Each spot added itself on the way back.","blocks":[{"t":"[spot[\"name\"]] + route"},{"t":"route","why":"The route comes back without anyone adding themselves, so you only get ['Exit']."},{"t":"[spot[\"name\"]]","why":"That throws away the rest of the route, so you only get ['Start']."}]},{"id":"build","pic":"boxes","name":"Boxes in boxes","story":"Some boxes hold numbers, and some hold more boxes. What do all the numbers add up to?","fname":"total","code":"def total(box):\n[[0]]\n[[1]]\n[[2]]\n[[3]]\n[[4]]\n[[5]]","answer":[3,1,6,0,7,4],"done":"Each number answered itself. Each box added up what its items gave back: 5, then 5 and 9, then 15.","blocks":[{"t":"    for item in box:"},{"t":"        return box"},{"t":"        result = result + item","why":"That adds a whole box to a number. A box inside needs its own total first, so ask total about it."},{"t":"    if type(box) == int:"},{"t":"    return result"},{"t":"        return 0","why":"A plain number is worth itself, not 0. With 0, every number disappears from the total."},{"t":"    result = 0"},{"t":"        result = result + total(item)"},{"t":"        result = result + total(box)","why":"That asks about the same box again, so it never gets smaller and never stops."}]}]</script><script>const RT=(()=>{
+class Stop extends Error{constructor(kind,msg){super(msg);this.kind=kind}}
+const repr=v=>v===null||v===undefined?'None':Array.isArray(v)?'['+v.map(x=>typeof x==='string'?`'${x}'`:repr(x)).join(', ')+']':String(v);
+const same=(a,b)=>JSON.stringify(a===undefined?null:a)===JSON.stringify(b);
+const add=(a,b)=>{if(a==null||b==null)throw new Stop('none','TypeError: tried to add None');if(Array.isArray(a)!==Array.isArray(b))throw new Stop('type','TypeError: can\'t add those');return Array.isArray(a)?a.concat(b):a+b};
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+const FRIENDLY={
+rec:['It never stopped asking','Every call asked another call, and none of them hit a break.'],
+none:['It added None to something','One of the calls gave back None, then got added to a number. Check that every path ends with a return.'],
+type:['It mixed up lists and numbers','Something added a list and a number together.'],
+unbound:['It used result before setting it','A line used result (or item) before it was given a value. Check the order of the lines.'],
+iter:['It tried to look inside a plain number','The for loop ran on a number, not a box. A plain number needs the break before the loop.']};
+const doll=names=>names.reduceRight((inside,n)=>({name:n,inside}),null);
+const F=(name,files,subs=[])=>({name,files,subs});
+const trip=F('Trip',[4,4]),photos=F('Photos',[5,3],[trip]);
+const home=F('Home',[2],[photos,F('Music',[6]),F('Docs',[1,1],[F('Old',[2])])]);
+const S=(name,paths=[],exit=false)=>({name,paths,exit});
+const maze=S('Start',[S('A',[S('A1'),S('A2')]),S('B',[S('B1',[S('Exit',[],true)]),S('B2')])]);
+function parseLines(code){
+const raw=code.split('\n').slice(1).map((ln,i)=>({u:i+1,ind:ln.length-ln.trimStart().length,t:ln.trim()})).filter(x=>x.t&&!x.t.startsWith('#'));
+const root={body:[]},stack=[{ind:0,list:null}];let expect=true,header=root;
+for(const x of raw){
+if(expect){if(x.ind<=stack[stack.length-1].ind)return{err:'Python expected a pushed-in line after the line ending in a colon.'};stack.push({ind:x.ind,list:header.body});expect=false}
+else{if(x.ind>stack[stack.length-1].ind)return{err:'This line is pushed in, but nothing above it ends in a colon.'};
+while(x.ind<stack[stack.length-1].ind)stack.pop();
+if(x.ind!==stack[stack.length-1].ind||!stack[stack.length-1].list)return{err:'This line doesn\'t line up with the lines above it.'}}
+const node={u:x.u,t:x.t,body:[]};stack[stack.length-1].list.push(node);
+if(x.t.endsWith(':')){expect=true;header=node}}
+if(expect)return{err:'An if or for needs a pushed-in line under it.'};
+return{prog:root.body}}
+class Ret{constructor(v,u){this.v=v;this.u=u}}
+const isInt=v=>typeof v==='number';
+function runBox(prog,box,call,seen=()=>{}){
+const env={box};
+const get=k=>{if(!(k in env))throw new Stop('unbound','UnboundLocalError');return env[k]};
+const plus=(a,b)=>{if(b==null)throw new Stop('none','TypeError');if(!isInt(a)||!isInt(b))throw new Stop('type','TypeError');return a+b};
+const exec=list=>{for(const s of list){seen(s.u,env);const t=s.t;
+if(t==='if type(box) == int:'){if(isInt(env.box))exec(s.body);continue}
+if(t==='for item in box:'){if(isInt(env.box))throw new Stop('iter','TypeError');for(const it of env.box){env.item=it;exec(s.body)}continue}
+if(t==='result = 0'){env.result=0;continue}
+let m=t.match(/^result = result \+ (.+)$/);
+if(m){const r=get('result');const e=m[1];
+env.result=plus(r,e==='item'?get('item'):e==='total(item)'?call(get('item'),s.u,env):call(get('box'),s.u,env));continue}
+m=t.match(/^return (.+)$/);
+if(m){const e=m[1];throw new Ret(e==='0'?0:get(e),s.u)}
+throw new Error('bad line '+t)}};
+try{exec(prog)}catch(e){if(e instanceof Ret)return e.v;throw e}
+return null}
+const IMPL={
+dolls:{label:d=>d?d.name:'nothing',demo:doll(['Big','Medium','Small','Tiny']),
+tests:[['Four dolls (Big to Tiny)',doll(['Big','Medium','Small','Tiny']),4],['Just one solid doll',doll(['Solo']),1],['Six dolls',doll(['A','B','C','D','E','F']),6]],
+body:(d,call,pk)=>{if(!d){const b=pk[0];return b===0?0:b===1?1:call(d)}return add(1,call(d.inside))}},
+folders:{label:f=>f.name,demo:home,
+tests:[['Home (everything)',home,28],['Trip (no folders inside)',trip,8],['Photos (one folder inside)',photos,16],['An empty folder',F('Empty',[]),0]],
+body:(f,call,pk)=>{if(!f.subs.length)return sum(f.files);let t=sum(f.files);
+for(const sub of f.subs){const b=pk[0];t=add(t,b===0?call(f):b===1?sum(sub.files):call(sub))}return t}},
+maze:{label:s=>s.name,demo:maze,
+tests:[['The maze above',maze,['Start','B','B1','Exit']],['Starting on the exit',S('Exit',[],true),['Exit']],['A maze with no exit',S('Start',[S('X'),S('Y',[S('Z')])]),null],['Exit down the first path',S('Start',[S('X',[S('Exit',[],true)]),S('Y')]),['Start','X','Exit']]],
+body:(s,call,pk)=>{if(s.exit)return[s.name];for(const nx of s.paths){const r=call(nx);if(r!==null){const b=pk[0];return b===0?[s.name].concat(r):b===1?r:[s.name]}}return null}}};
+IMPL.build={label:a=>repr(a),demo:[1,[2,3],[4,[5]]],
+tests:[['[1, [2, 3], [4, [5]]]',[1,[2,3],[4,[5]]],15],['Just the number 7',7,7],['An empty box',[],0],['[[1], [[2]]]',[[1],[[2]]],3]],
+body:(a,call,pk,prog)=>runBox(prog,a,x=>call(x))};
+function run(levelId,picks,code){
+const im=IMPL[levelId];let prog=null;
+if(levelId==='build'){const p=parseLines(code);if(p.err)return{stage:'syntax',error:'Python can\'t read this',hint:p.err,events:[],tests:[]};prog=p.prog}
+const exec=(arg,trace)=>{const ev=[];let depth=0,calls=0;
+const call=a=>{if(++calls>50000||depth>=300||(trace&&ev.length>=200))throw new Stop('rec','RecursionError');
+if(trace)ev.push({t:'call',a:im.label(a),d:depth});depth++;let r;
+try{r=im.body(a,call,picks,prog)}finally{depth--}
+if(trace)ev.push({t:'ret',v:repr(r),d:depth});return r};
+return{ev,go:()=>call(arg)}};
+const out={stage:'ok',events:[],error:null,hint:'',tests:[],notes:[]};
+const d=exec(im.demo,true);
+try{d.go()}catch(e){if(!(e instanceof Stop))throw e;out.stage='error';[out.error,out.hint]=FRIENDLY[e.kind]}
+out.events=d.ev;
+for(const[desc,arg,want] of im.tests){const row={desc,want:repr(want),got:'',ok:false};
+try{const g=exec(arg,false).go();row.got=repr(g);row.ok=same(g,want)}
+catch(e){if(!(e instanceof Stop))throw e;row.got=FRIENDLY[e.kind][0];if(!out.hint)out.hint=FRIENDLY[e.kind][1]}
+out.tests.push(row)}
+if(out.tests.some(t=>t.got==='None'&&t.want!=='None'))out.notes.push('Your function gave back None. That usually means some path never reached a return.');
+return out;}
+return{run,repr,parseLines,runBox,Stop,Ret};
+})();
+if(typeof module!=='undefined')module.exports=RT;</script><script>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PYKW=new Set(['if','for','in','return','is','not','and','or','else','elif','while']),PYDEF=new Set(['def','None','True','False']),PYBI=new Set(['sum','len','print','range']);
+const hlPy=s=>{let o='';const re=/#.*|"[^"]*"|'[^']*'|\d+|[A-Za-z_]\w*|\s+|./g;let m,prev='';
+while((m=re.exec(s))){const t=m[0],e=esc(t),next=s.slice(re.lastIndex);let c='';
+if(t[0]==='#')c='cm';else if(t[0]==='"'||t[0]==="'")c='py-s';else if(/^\d/.test(t))c='py-n';
+else if(/^[A-Za-z_]/.test(t)){c=PYKW.has(t)?'py-k':PYDEF.has(t)?'py-d':(PYBI.has(t)||/^\s*\(/.test(next))?'py-f':'py-v'}
+o+=c?`<span class="${c}">${e}</span>`:e}
+return o};
+const LV=JSON.parse($('levels').textContent);
+let store={done:{},picks:{}};
+try{store=Object.assign(store,JSON.parse(localStorage.getItem('recursion-line-v8')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('recursion-line-v8',JSON.stringify(store))}catch(e){}};
+let scr=0,cur=0;
+const PP=[{n:'Ana',s:1,y:292,ax:58},{n:'Ben',s:.7,y:222,ax:298},{n:'Cal',s:.5,y:172,ax:112},{n:'Dee',s:.36,y:136,ax:180}];
+const AHEAD=i=>'['+PP.slice(i+1).map(p=>p.n).join(', ')+']';
+const Q='How many are in front of you?';
+const STEPS=[
+{pos:'llll',st:['idle','idle','idle','idle'],rows:[],intro:1,cap:'',x:0},
+{pos:'llll',st:['idle','idle','idle','idle'],rows:[],intro:2,cap:'You\'re at the back of a line. How many people are in it? You can see heads, but not the front.'},
+{pos:'llll',st:['ask','idle','idle','idle'],bub:[0,'q',Q],rows:[[0,'ask']],cap:'Ana, right in front of you, can\'t see the front either. So she asks Ben the question. Her part of the code shows up at the top.'},
+{pos:'alll',st:['wait','ask','idle','idle'],bub:[1,'q',Q],rows:[[0,'wait'],[1,'ask']],cap:'Ana steps aside to wait, so you can see Ben. He asks Cal the same question.'},
+{pos:'aall',st:['wait','wait','ask','idle'],bub:[2,'q',Q],rows:[[0,'wait'],[1,'wait'],[2,'ask']],cap:'Ben steps aside too. Cal asks Dee the same question.'},
+{pos:'aaal',st:['wait','wait','wait','done'],bub:[3,'a','Nobody. 0'],rows:[[0,'wait'],[1,'wait'],[2,'wait'],[3,'brk0']],cap:''},
+{pos:'aaal',st:['wait','wait','wait','done'],bub:[3,'a','Nobody. 0'],rows:[[0,'wait'],[1,'wait'],[2,'wait'],[3,'brk']],cap:'Dee is at the front. Nobody is in front of her, so she answers right away: 0. That\'s the break.'},
+{pos:'aaal',st:['wait','wait','done','done'],bub:[2,'a','1 in front of me'],rows:[[0,'wait'],[1,'wait'],[2,'ret',1],[3,'brk']],cap:'Now the answers go back. Cal adds Dee: 1 + 0 = 1.'},
+{pos:'aaal',st:['wait','done','done','done'],bub:[1,'a','2 in front of me'],rows:[[0,'wait'],[1,'ret',2],[2,'ret',1],[3,'brk']],cap:'Ben adds Cal: 1 + 1 = 2.'},
+{pos:'aaal',st:['done','done','done','done'],bub:[0,'a','3 in front of me'],rows:[[0,'ret',3],[1,'ret',2],[2,'ret',1],[3,'brk']],cap:'Ana adds Ben: 1 + 2 = 3. With Ana herself, the line has 4 people.'},
+{pos:'aaal',st:['done','done','done','done'],merge:true,rows:[],cap:'So there are 4 people in front of you: Ana, plus the 3 in front of her.'}];
+let si=0,shownRows=-1,deeNew=false;
+function personSVG(i){const p=PP[i],fs=Math.max(16,10/p.s);
+return `<g class="pp" id="pp${i}" data-st="idle" style="transform:translate(${180}px,${p.y}px) scale(${p.s})"><ellipse cx="0" cy="2" rx="58" ry="7" fill="var(--ink)" opacity=".07"/><path class="bd" d="M-55 6L-55 -60Q-55 -100 -20 -102L20 -102Q55 -100 55 -60L55 6Z" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/><circle class="bd" cx="0" cy="-124" r="27" stroke="var(--ink)" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M-26 -124A26 26 0 0 1 26 -124Q14 -116 0 -117Q-14 -116 -26 -124Z" fill="#000" opacity=".22"/><text x="0" y="-48" text-anchor="middle" font-size="${fs}" font-weight="700" fill="#fff" font-family="Lexend, system-ui, sans-serif">${p.n}</text></g>`}
+function buildScene(){
+let o=`<path d="M0 300L360 300L226 46L134 46Z" fill="var(--ink)" opacity=".045"/><path d="M134 46L226 46" stroke="var(--rule)" stroke-width="2"/>`;
+for(let i=3;i>=0;i--)o+=personSVG(i);
+o+='<g id="bubs"></g>';$('scene').innerHTML=o;}
+function bubble(i,kind,text,aside){const p=PP[i],x=aside?p.ax:180,hy=p.y-124*p.s,hr=27*p.s,col=kind==='q'?'var(--ask)':'var(--ans)';
+const words=text.split(' '),lines=text.length>18?[words.slice(0,Math.ceil(words.length/2)).join(' '),words.slice(Math.ceil(words.length/2)).join(' ')]:[text];
+const w=Math.max(...lines.map(l=>l.length))*7.4+22,h=lines.length*17+12;
+let bx,by,tail;
+if(aside&&i===0){bx=x+62;by=p.y-84;tail=`M${bx+1} ${by+h/2-6}L${bx-8} ${by+h/2}L${bx+1} ${by+h/2+6}z`}
+else if(!aside&&i===2){bx=x-hr-12-w;by=hy-h/2;tail=`M${bx+w-1} ${by+h/2-6}L${bx+w+8} ${by+h/2}L${bx+w-1} ${by+h/2+6}z`}
+else if(!aside){bx=Math.min(x+hr+12,356-w);by=hy-h/2;tail=`M${bx+1} ${by+h/2-6}L${bx-8} ${by+h/2}L${bx+1} ${by+h/2+6}z`}
+else{bx=Math.max(4,Math.min(356-w,x-w/2));by=hy-hr-h-10;tail=`M${x-6} ${by+h-1}L${x} ${by+h+8}L${x+6} ${by+h-1}z`}
+return `<g class="bub"><rect x="${bx}" y="${by}" width="${w}" height="${h}" rx="10" fill="${col}"/><path d="${tail}" fill="${col}"/>${lines.map((l,k)=>`<text x="${bx+w/2}" y="${by+20+k*17}" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" font-family="Lexend, system-ui, sans-serif">${esc(l)}</text>`).join('')}</g>`}
+function rowHTML([i,st,v],fresh){const p=PP[i];
+const c1=`in_front(${esc(AHEAD(i))})`;
+if(st==='brk0')return `<div class="crow brk${fresh?' new':''}"><b>${p.n}</b><span class="hd1">${c1}</span><span class="c2 cn">= 0</span></div>`;
+if(st==='brk')return `<div class="crow brk${fresh?' new':''}"><b>${p.n}</b><span class="hd1">${c1}</span><span class="c2 cb${deeNew?' pop':''}">if len(line) == 0: return 0</span><span class="c2 cn">= 0</span></div>`;
+const c2=st==='ret'?`= 1 + ${v-1} = ${v}`:`= 1 + in_front(${esc(AHEAD(i+1))})`;
+return `<div class="crow ${st}${fresh?' new':''}"><b>${p.n}</b><span class="hd1">${c1}</span><span class="c2 cn">${c2}</span></div>`}
+const FNL=['def in_front(line):','    if len(line) == 0:','        return 0','    return 1 + in_front(line[1:])'];
+const finalFn=fresh=>`<div class="ttl">All the pieces, as one function</div><div class="fnc${fresh?' new':''}"><div>${hlPy(FNL[0])}</div><div class="fb">${hlPy(FNL[1])}\n${hlPy(FNL[2])}</div><span class="tg tb">the break (base case): Dee</span><div class="fl">${hlPy(FNL[3])}</div><span class="tg tl">the logic (recursive case): everyone adds 1</span></div>`;
+function renderLine(){
+const s=STEPS[si];
+if(!$('pp0'))buildScene();
+PP.forEach((p,i)=>{const g=$('pp'+i),aside=s.pos[i]==='a';g.dataset.st=s.st[i];g.style.transform=`translate(${aside?p.ax:180}px,${p.y}px) scale(${p.s})`});
+$('bubs').innerHTML=s.bub?bubble(s.bub[0],s.bub[1],s.bub[2],s.pos[s.bub[0]]==='a'):'';
+const cp=$('cpanel');cp.classList.remove('go');
+if(s.merge)cp.innerHTML=finalFn(true);
+else if(!s.rows.length)cp.innerHTML='<div class="ttl">The code</div><p class="empty">Each person\'s part of the code will show up here.</p>';
+else{deeNew=!!(STEPS[si-1]&&STEPS[si-1].rows.some(r=>r[1]==='brk0'))&&s.rows.some(r=>r[1]==='brk');cp.innerHTML=`<div class="ttl">The code, one piece per person</div>`+s.rows.map((r,k)=>rowHTML(r,k>=shownRows&&shownRows<si)).join('')}
+shownRows=s.rows.length;
+const first=!!s.intro;$('lead0').hidden=!first;$('lead1').hidden=s.intro===2;$('lead2').hidden=s.intro!==2;cp.hidden=first;$('cap').hidden=si<STEPS.length-1;$('lgrid').classList.toggle('solo',first);$('s-line').classList.toggle('intro',first);
+$('cap').textContent=s.cap;
+const A0=2,n=STEPS.length-A0;$('ldbg').hidden=si<A0;if(si>=A0){$('lPos').textContent=`Step ${si-A0+1} of ${n}`;$('lStep').disabled=si>=STEPS.length-1;$('lCont').disabled=si>=STEPS.length-1;$('lBack').disabled=si<=A0}
+renderNav();}
+$('lStep').onclick=()=>{pause();if(!merging&&si<STEPS.length-1)lineNext()};$('lBack').onclick=()=>{pause();if(!merging&&si>0){si--;renderLine()}};$('lCont').onclick=()=>playLine();
+let merging=false;
+function lineNext(){
+if(merging)return;
+if(STEPS[si+1]&&STEPS[si+1].merge&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+merging=true;$('gNext').disabled=true;const cp=$('cpanel');
+const ov=document.createElement('div');ov.className='mergeov';ov.innerHTML=finalFn(false);cp.appendChild(ov);
+const tb=ov.querySelector('.fb').getBoundingClientRect(),tl=ov.querySelector('.fl').getBoundingClientRect();
+cp.classList.add('merging');
+const move=(el,t,dx,dy)=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${t.left-r.left+dx}px,${t.top-r.top+dy}px)`};
+const brk=cp.querySelector('.crow .cb');if(brk)move(brk,tb,4,0);
+cp.querySelectorAll('.crow .cn').forEach((c,k)=>move(c,tl,4+k*3,k*2));
+setTimeout(()=>{ov.style.opacity=1;cp.classList.add('merged')},620);
+setTimeout(()=>{merging=false;si++;renderLine()},1000);return}
+si++;renderLine();}
+const RSTEPS=[
+{lead:'<b>Recursion</b> is when a function calls itself from inside its own function.',code:'loop'},
+{lead:'But nothing ever stops it. Every call makes another call, and Python finally gives up.',code:'loop',stack:'over'},
+{lead:'So it needs a <b>break</b>: a case where it answers right away, without calling itself.',code:'brk'},
+{lead:'Now it stops. <code>count(3)</code> asks down to <code>count(0)</code>, which answers 0. Each call adds 1 on the way back.',code:'brk',stack:'run'},
+{lead:'Where is this useful? Any problem that can be broken into smaller versions of itself.',code:null}];
+let ri=0;
+function renderRec(){window.scrollTo(0,0);const s=RSTEPS[ri];$('rlead').innerHTML=s.lead;
+const C={loop:`<div class="ttl">The function</div><div>${hlPy('def count():')}</div><div class="pslot rec full">${hlPy('    return 1 + count()')}</div><div class="ptag r">It calls itself</div>`,
+brk:`<div class="ttl">The function</div><div>${hlPy('def count(n):')}</div><div class="pslot base full drop">${hlPy('    if n == 0:\n        return 0')}</div><div class="ptag b">The break</div><div class="pslot rec full">${hlPy('    return 1 + count(n - 1)')}</div><div class="ptag r">It calls itself on something smaller</div>`};
+$('rcard').hidden=!s.code;if(s.code)$('rcard').innerHTML=C[s.code];
+$('ruses').hidden=!!s.code;
+$('rstack').hidden=!s.stack;$('rstack').classList.toggle('over',s.stack==='over');let f='',ov='';
+if(s.stack==='over'){const n=8;f=Array.from({length:n},(_,i)=>`<div class="fr2${i>=4?' bad':''}" style="animation-delay:${i*.2}s"><span>count()</span><em>waiting</em></div>`).join('');
+ov=`<div class="overflow" style="animation-delay:${n*.2}s">RecursionError: maximum recursion depth exceeded</div>`}
+if(s.stack==='run'){const N=[3,2,1,0],push=.5,back=N.length*push+.4;
+f=N.map((v,i)=>`<div class="fr2${v===0?' base':''}" style="animation-delay:${i*push}s"><span>count(${v})</span><span class="swap"><em class="wt" style="animation-delay:${back+(3-i)*.6}s">${v===0?'the break':'waiting'}</em><em class="rv" style="animation-delay:${back+(3-i)*.6}s">returns ${3-i}</em></span></div>`).join('')}
+$('rframes').innerHTML=f;$('rover').innerHTML=ov;renderNav();}
+const PSTEPS=[{lead:'A recursive function has two parts. Drag each piece to where it goes.'}];
+const PCODE={base:'    if len(line) == 0:\n        return 0',rec:'    return 1 + in_front(line[1:])'};
+const PWRONG={base:'Not that one. That line calls in_front again, so it can\'t stop anything. The break answers right away.',rec:'Not that one. That piece answers right away without calling itself. That\'s the break.'};
+const PWHY={base:'<b>Right.</b> The break (base case) is the smallest version of the problem, answered right away. An empty line has 0 people, and it stops the recursion.',rec:'<b>Right.</b> The logic (recursive case) calls the function on a smaller line, then adds 1 for this person.'};
+let placed={base:false,rec:false},pJust='',pMsg='',pSel=null;
+let pi=0;
+function renderParts(){
+const s=PSTEPS[pi],got=store.qpts.parts!=null;
+$('plead').innerHTML=s.lead;
+$('pWorth').textContent=got?`${store.qpts.parts} pts earned`:`${qworth(store.qtries.parts||0)} pts`;$('pWorth').classList.toggle('got',got);
+const slot=(k,label,tag)=>placed[k]?`<div class="pslot ${k} full${pJust===k?' drop':''}">${hlPy(PCODE[k])}</div><div class="ptag ${k==='base'?'b':'r'}">${tag}</div>`:`<div class="pslot empty${pSel?' want':''}" data-k="${k}" role="button" tabindex="0">${label}</div>`;
+$('pcard').innerHTML=`<div class="ttl">The function</div><div>${hlPy('def in_front(line):')}</div>`+
+slot('base','the break (base case) goes here','The break (base case)')+slot('rec','the logic (recursive case) goes here','The logic (recursive case)');
+const left=['rec','base'].filter(k=>!placed[k]);
+$('ptray').innerHTML=(left.length?`<p class="ptrayh">Pieces</p>`+left.map(k=>`<button class="ppiece${pSel===k?' sel':''}" data-k="${k}" aria-label="Piece: ${esc(PCODE[k].trim().replace(/\s+/g,' '))}">${hlPy(PCODE[k].replace(/^    /gm,''))}</button>`).join(''):'')+
+['base','rec'].filter(k=>placed[k]).map(k=>`<p class="pwhy ${k}">${PWHY[k]}</p>`).join('');
+$('pmsg').textContent=pMsg;$('pmsg').hidden=!pMsg;pJust='';
+$('ptray').querySelectorAll('.ppiece').forEach(b=>pieceDrag(b));
+$('pcard').querySelectorAll('.pslot.empty').forEach(el=>el.onclick=()=>{if(pSel)tryPlace(pSel,el.dataset.k)});
+renderNav();}
+function tryPlace(k,target){pSel=null;
+if(target!==k){pMsg=PWRONG[target];if(store.qpts.parts==null){store.qtries.parts=(store.qtries.parts||0)+1;save()}renderParts();return false}
+placed[k]=true;pJust=k;pMsg='';
+let award=0;if(placed.base&&placed.rec&&store.qpts.parts==null){award=qworth(store.qtries.parts||0);store.qpts.parts=award;save();renderProg()}
+renderParts();if(award)setTimeout(()=>flyPoints(award,$('pcard')),250);return true}
+function pieceDrag(el){const k=el.dataset.k;
+el.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();
+const r=el.getBoundingClientRect(),ox=e.clientX-r.left,oy=e.clientY-r.top,sx=e.clientX,sy=e.clientY;let moved=false;
+const ghost=el.cloneNode(true);ghost.classList.add('ghost');Object.assign(ghost.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px'});
+const over=()=>{const els=document.elementsFromPoint(lastX,lastY);const t=els.find(x=>x.classList&&x.classList.contains('pslot')&&x.dataset.k);return t};
+let lastX=sx,lastY=sy,hot=null;
+const mv=ev=>{lastX=ev.clientX;lastY=ev.clientY;if(!moved&&Math.hypot(lastX-sx,lastY-sy)>6){moved=true;document.body.appendChild(ghost);el.classList.add('lifted')}
+if(!moved)return;ghost.style.left=(lastX-ox)+'px';ghost.style.top=(lastY-oy)+'px';
+const t=over();if(hot&&hot!==t)hot.classList.remove('hot');hot=t;if(t)t.classList.add('hot')};
+const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
+if(hot)hot.classList.remove('hot');
+if(!moved){pSel=pSel===k?null:k;renderParts();return}
+const t=over();ghost.remove();el.classList.remove('lifted');
+if(t)tryPlace(k,t.dataset.k)};
+addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)})}
+const QUIZ={
+line:{q:'Which statement best describes recursion?',opts:[['A function that repeats the same steps in a loop until a counter runs out',0,'That\'s a loop. Recursion doesn\'t count down a loop; it asks a smaller version of the same question.'],['A function that solves a problem by calling itself on a smaller version of it, until it reaches a case it can answer right away',1,'Like the line: each person asks the one in front, until someone can answer without asking, then the answers come back.'],['A function that looks at the whole problem at once and answers it in one step',0,'In the line, nobody could see the whole line. Each person only saw the next one and asked them.']]}};
+const QSHARE=[50,25];const qworth=t=>QSHARE[t]!=null?QSHARE[t]:10;
+store.qpts=store.qpts||{};store.qtries=store.qtries||{};
+let qid=null;
+function renderQuiz(id){qid=id;const Q=QUIZ[id],done=store.qpts[id]!=null;
+$('qWorth').textContent=done?`${store.qpts[id]} pts earned`:`${qworth(store.qtries[id]||0)} pts`;$('qWorth').classList.toggle('got',done);
+$('qText').textContent=Q.q;$('qOut').hidden=true;
+$('qOpts').innerHTML=Q.opts.map((o,i)=>`<button data-i="${i}" class="${done&&o[1]?'right':''}" ${done?'disabled':''}>${esc(o[0])}</button>`).join('');
+$('qOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>answerQuiz(+b.dataset.i,b));
+if(done){$('qOut').className='out good';$('qOut').innerHTML=`<h3>Correct</h3><p>${esc(Q.opts.find(o=>o[1])[2])}</p>`;$('qOut').hidden=false}
+renderNav()}
+function answerQuiz(i,btn){const Q=QUIZ[qid],o=Q.opts[i];
+if(o[1]){let award=0;if(store.qpts[qid]==null){award=qworth(store.qtries[qid]||0);store.qpts[qid]=award;save()}
+btn.classList.add('right');$('qOpts').querySelectorAll('button').forEach(b=>b.disabled=true);
+$('qOut').className='out good';$('qOut').innerHTML=`<h3>Correct${award?`<span class="ptsline">+${award} points</span>`:''}</h3><p>${esc(o[2])}</p>`;$('qOut').hidden=false;
+$('qWorth').textContent=`${store.qpts[qid]} pts earned`;$('qWorth').classList.add('got');
+if(award)setTimeout(()=>flyPoints(award,$('qOut')),250)}
+else{btn.classList.add('wrong');btn.disabled=true;if(store.qpts[qid]==null){store.qtries[qid]=(store.qtries[qid]||0)+1;save()}
+$('qOut').className='out bad';$('qOut').innerHTML=`<h3>Not quite</h3><p>${esc(o[2])}</p><p class="ck">Try again. The next answer is worth ${qworth(store.qtries[qid]||0)} points.</p>`;$('qOut').hidden=false;
+$('qWorth').textContent=`${qworth(store.qtries[qid]||0)} pts`}
+renderNav()}
+const SCR=[{el:'s-intro',name:'Start'},{el:'s-rec',name:'Recursion'},{el:'s-quiz',name:'Check',quiz:'line',sub:1},{el:'s-line',name:'The line'}];
+LV.forEach((l,i)=>{if(l.id==='dolls'){SCR.push({el:'s-parts',name:'The parts',before:i})}
+SCR.push({el:'s-ex',name:l.name,lv:i})});SCR.push({el:'s-done',name:'Done'});
+const unlocked=i=>i===0||!!store.done[LV[i-1].id];
+const canEnter=k=>{const s=SCR[k];if(!s)return false;if(s.lv!=null)return unlocked(s.lv);if(s.before!=null)return unlocked(s.before);if(s.el==='s-done')return LV.every(l=>store.done[l.id]);return true};
+function isDone(k){const s=SCR[k],n=SCR[k+1];
+if(s.lv!=null)return !!store.done[LV[s.lv].id];
+if(s.el==='s-parts'&&store.qpts.parts==null)return false;
+if(n&&n.sub){for(let j=k+1;SCR[j]&&SCR[j].sub;j++)if(store.qpts[SCR[j].quiz]==null)return false;return true}
+if(s.el==='s-done')return (store.far||0)>=k;
+return (store.far||0)>k}
+function renderProg(){
+let cur2=scr;while(SCR[cur2].sub)cur2--;let num=0;
+$('prog').innerHTML=SCR.map((s,k)=>{if(s.sub)return'';num++;return `<button class="${k===cur2?'on':''} ${isDone(k)?'ok':''}" data-k="${k}" ${canEnter(k)?'':'disabled'} aria-current="${k===cur2?'step':'false'}" aria-label="${num}. ${esc(s.name)}"><b>${num}</b><span>${esc(s.name)}</span></button>`}).join('');
+$('prog').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.k));}
+function go(k){
+if(!canEnter(k))return;
+stopRun();scr=k;const s=SCR[k];if(k>(store.far||0)){store.far=k;save()}
+document.querySelectorAll('.screen').forEach(e=>e.hidden=e.id!==s.el);
+if(s.el==='s-line'){si=0;shownRows=-1;renderLine()}
+if(s.el==='s-rec'){ri=0;renderRec()}
+if(s.el==='s-parts'){pi=0;placed=store.qpts.parts!=null?{base:true,rec:true}:{base:false,rec:false};pMsg='';pSel=null;renderParts()}
+if(s.el==='s-quiz')renderQuiz(s.quiz);
+if(s.el==='s-done')$('finalPts').textContent=`${total()} of ${Object.values(BASE).reduce((a,b)=>a+b,0)+(Object.keys(QUIZ).length+1)*QSHARE[0]} points`;
+if(s.lv!=null)openLevel(s.lv);
+store.scr=k;save();renderProg();renderNav();window.scrollTo(0,0);}
+let phase='pick',part='ask';
+store.pts=store.pts||{};store.tries=store.tries||{};
+const BASE={dolls:100,folders:200,maze:300,build:400},SHARE=[1,.5,.25];
+const worth=t=>Math.round((BASE[LV[cur].id]||100)*(SHARE[t]!=null?SHARE[t]:.1));
+const total=()=>[store.pts,store.qpts].reduce((s,o)=>s+Object.values(o||{}).reduce((a,b)=>a+b,0),0);
+let shownScore=null;
+function setTitle(){const l=LV[cur];$('exTitle').innerHTML=esc(l.name)+(store.pts[l.id]==null?` <span class="worthchip">${worth(store.tries[l.id]||0)} pts</span>`:` <span class="worthchip got">${store.pts[l.id]} pts earned</span>`)}
+function showScore(animate){const to=total(),el=$('scoreN');
+if(!animate||shownScore==null||matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=to;shownScore=to;return}
+const from=shownScore,t0=performance.now();shownScore=to;$('score').classList.remove('bump');void $('score').offsetWidth;$('score').classList.add('bump');
+const tick=t=>{const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(from+(to-from)*(1-(1-k)**3));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+function flyPoints(n,fromEl){const s=$('score').getBoundingClientRect(),f=fromEl.getBoundingClientRect(),d=document.createElement('div');
+d.className='flypts';d.textContent='+'+n;document.body.appendChild(d);
+const x0=f.left+f.width/2-30,y0=f.top+20;d.style.left=x0+'px';d.style.top=y0+'px';
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){d.remove();showScore(false);return}
+requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.transform=`translate(${s.left-x0}px,${s.top-y0-4}px) scale(.6)`;d.style.opacity=0}));
+setTimeout(()=>{d.remove();showScore(true)},820)}
+const INTRO={folders:['We want to know how big this folder is. To do that, we need to add up the sizes of the files in the folder.','We want to know how big this folder is. To do that, we need to add up the sizes of the files in the folder.','But what if there was a folder in there, and folders inside that folder?','We can use recursion to go in each folder and count the files.']};
+let ii=0;const IAFTER={};const iAfter=()=>!!IAFTER[LV[cur].id];
+function setPart(x){part=x;const s=$('s-ex'),l=LV[cur];s.classList.toggle('part-ask',x==='ask'||x==='intro');s.classList.toggle('part-intro',x==='intro');
+$('exStory').textContent=x==='intro'?INTRO[l.id][ii]:l.story;s.classList.toggle('part-code',x==='code');window.scrollTo(0,0);drawPic(runMap);renderNav()}
+function action(){
+const s=SCR[scr];
+if(s.el==='s-intro')return['Start',()=>go(1)];
+if(s.el==='s-rec')return ri<RSTEPS.length-1?['Next',()=>{ri++;renderRec()}]:['Check your understanding',()=>go(scr+1)];
+if(s.el==='s-line')return si<STEPS.length-1?(si>=2?['Next',null,true]:['Next',lineNext]):[SCR[scr+1].el==='s-quiz'?'Check your understanding':'Next',()=>go(scr+1)];
+if(s.el==='s-quiz')return store.qpts[s.quiz]!=null?['Next: '+SCR[scr+1].name,()=>go(scr+1)]:['Pick an answer',null,true];
+if(s.el==='s-parts'){if(!(placed.base&&placed.rec))return['Place both pieces',null,true];
+return['Next',()=>go(scr+1)]}
+if(s.el==='s-done')return null;
+const l=LV[cur],left=picks.filter(x=>x==null).length,nextName=SCR[scr+1].el==='s-done'?'Finish':'Next: '+SCR[scr+1].name;
+if(part==='intro')return['Next',()=>{if(ii<INTRO[l.id].length-1){ii++;setPart('intro')}else setPart(iAfter()?'code':'ask')}];
+if(part==='ask')return['Next',()=>{if(iAfter()){ii=0;setPart('intro')}else setPart('code')}];
+if(phase==='run')return['Next',null,true];
+if(phase==='pass')return[nextName,()=>go(scr+1)];
+if(phase==='fail')return['Try again',retry];
+if(left)return['Run',null,true];
+return['Run',run];}
+function whereText(){const s=SCR[scr];
+if(s.el==='s-line')return `Step ${Math.min(si,2)+1} of 3`;
+if(s.el==='s-rec')return `Step ${ri+1} of ${RSTEPS.length}`;
+if(s.lv!=null){const n=(INTRO[LV[cur].id]||[]).length,a=iAfter(),k=part==='intro'?ii+(a?1:0):part==='ask'?(a?0:n):n+1;return `Step ${k+1} of ${n+2}`}
+return ''}
+function renderNav(){
+const s=SCR[scr],a=action();
+$('gBack').disabled=scr===0;
+$('gNext').hidden=!a;
+if(a){$('gNext').textContent=a[0];$('gNext').disabled=!!a[2];$('gNext').onclick=a[1]||null}
+$('where').textContent=whereText();}
+$('gBack').onclick=()=>{if(SCR[scr].el==='s-quiz'){const k=scr-1;go(k);const e=SCR[k].el;if(e==='s-line'){si=STEPS.length-1;renderLine()}if(e==='s-rec'){ri=RSTEPS.length-1;renderRec()}if(e==='s-parts'){pi=PSTEPS.length-1;placed={base:true,rec:true};renderParts()}return}if(SCR[scr].el==='s-line'&&si>0){si--;renderLine();return}if(SCR[scr].el==='s-parts'&&pi>0){pi--;renderParts();return}if(SCR[scr].el==='s-rec'&&ri>0){ri--;renderRec();return}if(SCR[scr].lv!=null&&part==='intro'&&ii>0){ii--;setPart('intro');return}if(SCR[scr].lv!=null&&part==='intro'&&iAfter()){setPart('ask');return}if(SCR[scr].lv!=null&&part==='ask'&&INTRO[LV[cur].id]&&!iAfter()){ii=INTRO[LV[cur].id].length-1;setPart('intro');return}if(SCR[scr].lv!=null&&part==='code'){stopRun();phase='pick';$('s-ex').classList.remove('running');$('out').hidden=true;runMap={};if(iAfter()){ii=INTRO[LV[cur].id].length-1;setPart('intro')}else setPart('ask');return}if(scr>0)go(scr-1)};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'&&!$('gNext').disabled&&!$('gNext').hidden)$('gNext').click();if(e.key==='ArrowLeft'&&!$('gBack').disabled)$('gBack').click()});
+$('bAgain').onclick=()=>{store={done:{},picks:{},pts:{},tries:{},qpts:{},qtries:{}};shownScore=null;showScore(false);save();go(0)};
+let picks=[];
+const nSlots=l=>(l.code.match(/\[\[\d+\]\]/g)||[]).length;
+function expandLine(l,pk,ln){let out='',rest=ln;
+while(rest.includes('[[')){const i=rest.indexOf('[['),j=rest.indexOf(']]',i),k=+rest.slice(i+2,j),col=out.length+i;
+const t=pk[k]==null?'____':l.blocks[pk[k]].t,parts=t.split('\n');
+out+=rest.slice(0,i)+parts[0]+parts.slice(1).map(x=>'\n'+' '.repeat(col)+x).join('');rest=rest.slice(j+2)}
+return out+rest}
+function assemble(l,pk){return l.code.split('\n').map(ln=>expandLine(l,pk,ln)).join('\n')+'\n'}
+const LEAF=['Trip','Music','Old','Empty'],OWN={Home:2,Photos:8,Music:6,Docs:2,Trip:8,Old:2,Empty:0};
+function boxView(label,cv,ask){const l=LV[cur],P=RT.parseLines(assemble(l,picks));if(P.err)return{trail:[0],cur:-1,ann:''};
+const trail=[0];let last=-1,k=0;const val=s=>s==='None'?null:JSON.parse(s);
+const seen=u=>{last=u;if(!trail.includes(u))trail.push(u)};
+const call=(x,u,env)=>{if(ask&&k===cv.length)throw{pause:{u,ann:`result = ${env.result} + total(${RT.repr(x)})`}};return val(cv[k++])};
+try{const v=RT.runBox(P.prog,val(label),call,seen);return{trail:trail.filter(u=>u!==last),cur:last,ann:`return ${RT.repr(v)}`}}
+catch(e){if(e&&e.pause)return{trail:trail.filter(u=>u!==e.pause.u),cur:e.pause.u,ann:e.pause.ann};return{trail,cur:last,ann:''}}}
+function frameView(e,par,node){const id=LV[cur].id,ask=e.t==='call';
+if(id==='build'){if(ask&&!par)return{trail:[0],cur:0,ann:`box = ${node.a}`};return ask?boxView(par.a,par.cv,true):boxView(node.a,node.cv,false)}
+if(ask&&!par)return{trail:[0],cur:0,ann:id==='folders'?`folder = ${node.a}`:`${{dolls:'doll',maze:'spot'}[id]} = ${node.a}`};
+if(id==='dolls'){if(ask)return par.a===node.a?{trail:[0,2,3],cur:3,ann:`asks count_dolls(${node.a}) again`}:{trail:[0,2,6],cur:6,ann:`1 + count_dolls(${node.a})`};
+return node.kids?{trail:[0,2,6],cur:6,ann:`1 + ${node.cv[node.cv.length-1]} = ${node.v}`}:{trail:[0,2,3],cur:3,ann:`return ${node.v}`}}
+if(id==='folders'){if(ask){const so=(OWN[par.a]||0)+par.cv.reduce((s,v)=>s+(+v||0),0);return{trail:[0,1,4,8,9,10],cur:10,ann:`total = ${so} + folder_size(${node.a})`}}
+if(LEAF.includes(node.a))return{trail:[0,1,4,5],cur:5,ann:`return ${node.v}`};
+return{trail:[0,1,4,8,9,10,11],cur:11,ann:node.cv.length?`${OWN[node.a]} + ${node.cv.join(' + ')} = ${node.v}`:`return ${node.v}`}}
+if(id==='maze'){if(ask)return{trail:[0,2,6,7],cur:7,ann:`route = find_exit(${node.a})`};
+if(node.v==='None')return{trail:node.kids?[0,2,6,7,8,12]:[0,2,6,12],cur:12,ann:node.kids?'no path worked: return None':'dead end: return None'};
+if(node.a==='Exit')return{trail:[0,2,3],cur:3,ann:`return ${node.v}`};
+return{trail:[0,2,6,7,8,9],cur:9,ann:`return ${node.v}`}}
+return{trail:[0],cur:-1,ann:''}}
+let hl=null;
+function renderCode(){
+const l=LV[cur],firstEmpty=picks.indexOf(null),BT=b=>b.t;
+$('code').innerHTML=l.code.split('\n').map((ln,u)=>{const isCur=hl&&hl.cur===u,cls='cl'+(isCur?' hl-'+hl.kind:hl&&hl.trail.includes(u)?' tr-'+hl.kind:'');return `<span class="${cls}">`+(()=>{
+if(/^\[\[\d+\]\]$/.test(ln.trim())&&ln.indexOf('[[')===0){const k=+ln.slice(2,-2),b=picks[k];
+if(b==null)return `<button class="slotb line empty ${k===firstEmpty?'next':''}" data-s="${k}" aria-label="Empty line ${k+1}">${k+1}.</button>`;
+const t=BT(l.blocks[b]),ind=t.length-t.trimStart().length;
+return `<button class="slotb line full" data-s="${k}" style="padding-left:calc(8px + ${ind}ch)" aria-label="Remove ${esc(t.trim())}">${hlPy(t.trim())}</button>`}
+const parts=ln.split(/(\[\[\d+\]\])/);
+return parts.map(p=>{const m=p.match(/^\[\[(\d+)\]\]$/);
+if(!m)return hlPy(p);
+const k=+m[1],b=picks[k];
+return b==null?`<button class="slotb empty ${k===firstEmpty?'next':''}" data-s="${k}" aria-label="Empty blank"></button>`:`<button class="slotb full" data-s="${k}" aria-label="Remove block">${hlPy(BT(l.blocks[b]))}</button>`}).join('')})()+(isCur&&hl.ann?`<span class="ann" style="padding-left:calc(${(()=>{const x=expandLine(l,picks,ln).split('\n').pop();return x.length-x.trimStart().length})()}ch + ${ln.indexOf('[[')>0&&/\]\]\s*$/.test(ln)&&expandLine(l,picks,ln).includes('\n')?10:0}px)">(${esc(hl.ann)})</span>`:'')+'</span>'}).join('');
+$('code').querySelectorAll('.slotb').forEach(b=>b.onclick=()=>{if(phase==='run')return;picks[+b.dataset.s]=null;changed()});
+$('pool').innerHTML=l.blocks.map((b,i)=>`<button class="blk ${picks.includes(i)?'used':''}" data-b="${i}" ${picks.includes(i)?'disabled':''}>${hlPy(l.id==='build'?BT(b).trim():BT(b))}</button>`).join('');
+$('pool').querySelectorAll('.blk').forEach(b=>b.onclick=()=>{if(phase==='run')return;let k=picks.indexOf(null);if(k<0&&picks.length===1)k=0;if(k<0)return;picks[k]=+b.dataset.b;changed()});}
+function changed(){store.picks[LV[cur].id]=picks;save();if(phase==='fail'){phase='pick';$('out').hidden=true}renderCode();renderNav()}
+const HINT={
+dolls:['<code>count_dolls(doll)</code> gets one doll and gives back how many dolls there are from that doll inward.',
+'<b>The break:</b> if <code>doll is None</code>, there is no doll here, just empty space. How many dolls is that?',
+'<b>The logic:</b> count this doll (<code>1</code>) and add however many dolls are inside it, by asking <code>count_dolls</code> about the doll inside.'],
+folders:['<code>folder_size(folder)</code> gets one folder and gives back its size in MB, counting everything inside it.',
+'<code>my_files</code> is the folder\'s own files added up.',
+'<b>The break:</b> if there are no folders inside, the size is just <code>my_files</code>.',
+'<b>The logic:</b> start <code>total</code> at <code>my_files</code>. Then, for each folder inside (<code>inner</code>), add the <i>full</i> size of that folder, with everything inside it too.'],
+maze:['<code>find_exit(spot)</code> gets one spot and gives back the route from there to the exit, as a list of names. If there\'s no way out, it gives back <code>None</code>.',
+'<b>The break:</b> if this spot is the exit, the route is just this spot.',
+'<b>The logic:</b> try each path. Ask <code>find_exit</code> from the next spot. If it found a <code>route</code>, give back the route from <i>this</i> spot: this spot\'s name, then that route.'],
+build:['<code>total(box)</code> gets either a plain number or a box (a list), and gives back the sum of every number inside it.',
+'<b>The break:</b> if <code>box</code> is a plain number (<code>type(box) == int</code>), it\'s worth itself.',
+'<b>The logic:</b> start <code>result</code> at 0. Then for each <code>item</code> in the box, add the total of that item. An item can be a number or another box, and <code>total</code> handles both.',
+'You need 6 of the 9 lines. A pushed-in line goes under the <code>if</code> or <code>for</code> just above it.']};
+function openLevel(i){
+cur=i;const l=LV[i];phase='pick';hl=null;
+setTitle();$('exStory').textContent=l.story;
+const saved=store.picks[l.id];picks=Array.isArray(saved)&&saved.length===nSlots(l)?saved.slice():Array(nSlots(l)).fill(null);
+$('out').hidden=true;
+$('hint').open=false;$('hintBody').innerHTML=(HINT[l.id]||[]).map(t=>`<p>${t}</p>`).join('');
+setupPic();renderCode();$('s-ex').classList.remove('running');ii=0;setPart(INTRO[l.id]&&!IAFTER[l.id]?'intro':'ask');}
+const FILL={idle:'var(--fig)',ask:'var(--ask)',wait:'var(--ink)',ret:'var(--ans)',err:'var(--bad)'};
+const FONT='font-family="Lexend, system-ui, sans-serif"';
+const tx=(x,y,t,o='')=>{const a={'font-size':'13',fill:'var(--ink)'};for(const[,k,v] of o.matchAll(/([\w-]+)="([^"]*)"/g))a[k]=v;
+return `<text x="${x}" y="${y}" text-anchor="middle" ${FONT} ${Object.entries(a).map(([k,v])=>`${k}="${v}"`).join(' ')}>${esc(t)}</text>`};
+function bub(x,top,t,k){const w=Math.max(30,String(t).length*9+18),f=k==='bad'?'var(--bad)':`var(--${k})`;
+return `<rect x="${x-w/2}" y="${top}" width="${w}" height="28" rx="10" fill="${f}"/><path d="M${x-5} ${top+27}L${x} ${top+34}L${x+5} ${top+27}z" fill="${f}"/>${tx(x,top+19,t,'font-size="15" font-weight="700" fill="#fff"')}`}
+function stBub(x,top,s){return s.st==='ask'?bub(x,top,'?','ask'):s.st==='err'?bub(x,top,'!','bad'):s.st==='ret'?bub(x,top,s.v,'ans'):''}
+const S0={st:'idle',v:'',c:0};
+let dollsShown=new Set(['Big']);
+function drawDolls(W,H,m){
+const N=['Big','Medium','Small','Tiny'],sc=[1,.8,.63,.48],sw=W/5,base=H-30,hmax=Math.min(140,H-92);let o='';
+if(!Object.keys(m).length)dollsShown=new Set(['Big']);
+const vis=n=>n==='Big'||(m[n]&&m[n].st!=='idle');
+N.forEach((n,i)=>{if(!vis(n))return;const s=m[n]||S0,x=sw*(i+.5),h=hmax*sc[i],w=Math.min(h*.62,sw*.82),c=FILL[s.st],by=base-h*.33,hy=base-h*.74,hr=w*.36;
+const fresh=!dollsShown.has(n);dollsShown.add(n);const dx=i?sw*(i-1+.5)-x:0;
+o+=`<g class="${fresh?'hop':''}" style="--dx:${dx}px">`;
+o+=`<ellipse cx="${x}" cy="${base}" rx="${w*.5}" ry="4" fill="var(--ink)" opacity=".08"/><ellipse cx="${x}" cy="${by}" rx="${w/2}" ry="${h*.33}" fill="${c}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${x}" cy="${hy}" r="${hr}" fill="${c}" stroke="var(--ink)" stroke-width="1.5"/><circle cx="${x}" cy="${hy}" r="${hr*.62}" fill="var(--bg)"/><circle cx="${x-hr*.2}" cy="${hy-hr*.06}" r="1.7" fill="var(--ink)"/><circle cx="${x+hr*.2}" cy="${hy-hr*.06}" r="1.7" fill="var(--ink)"/><path d="M${x-w*.4} ${by-h*.06}Q${x} ${by+h*.06} ${x+w*.4} ${by-h*.06}" stroke="var(--bg)" stroke-width="2.5" fill="none" opacity=".75"/>`;
+o+=tx(x,base+20,n)+'</g>';
+if(i<3&&vis(N[i+1]))o+=tx(sw*(i+1),base-h*.3,'›','font-size="22" fill="var(--mut)"');
+o+=stBub(x,hy-hr-40,s);});
+if(m['nothing']&&m['nothing'].st!=='idle'){const s=m['nothing'],x=sw*4.5,h=hmax*.34,w=h*.62,col=FILL[s.st];const fresh=!dollsShown.has('nothing');dollsShown.add('nothing');
+o+=`<g class="${fresh?'hop':''}" style="--dx:${-sw}px"><ellipse cx="${x}" cy="${base-h*.45}" rx="${w/2}" ry="${h*.45}" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="4 4"/>`+tx(x,base+20,'nothing','fill="var(--mut)"')+'</g>';
+o+=tx(sw*4,base-h*.3,'›','font-size="22" fill="var(--mut)"')+stBub(x,base-h*.9-40,s);}
+return o}
+const FTREE={name:'Home',files:[['notes.txt',2]],kids:[
+{name:'Photos',files:[['cat.jpg',5],['dog.jpg',3]],kids:[{name:'Trip',files:[['beach.jpg',4],['hike.jpg',4]],kids:[]}]},
+{name:'Music',files:[['song.mp3',6]],kids:[]},
+{name:'Docs',files:[['a.pdf',1],['b.pdf',1]],kids:[{name:'Old',files:[['old.pdf',2]],kids:[]}]}]};
+let foldOpened=new Set(),flyDone=0;
+function lvRow(W,y,RH,depth,o){
+const fs=Math.min(13.5,RH*.62),ind=14+depth*16,cy=y+RH/2;let s='';
+if(o.bg)s+=`<rect x="0" y="${y+1}" width="${W}" height="${RH-2}" rx="5" fill="${o.bg}" ${o.bgop?`opacity="${o.bgop}"`:''} class="${o.bgcls||''}" style="${o.bgdel!=null?`animation-delay:${o.bgdel}s`:''}"/>`;
+if(o.accent)s+=`<rect x="0" y="${y+2}" width="3" height="${RH-4}" rx="1.5" fill="${o.accent}"/>`;
+const ix=ind+12;
+if(o.folder){
+s+=`<path d="${o.open?`M${ind-4} ${cy-2}l4 4l4 -4`:`M${ind-2} ${cy-4}l4 4l-4 4`}" fill="none" stroke="var(--mut)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const w=fs*1.25,h=fs*.9;s+=`<path d="M${ix} ${cy-h/2-2}h${w*.38}l${w*.12} ${h*.18}h${w*.5}v${h+2-h*.18}h-${w}z" fill="${o.icon||'var(--fig)'}"/>`;
+s+=`<text x="${ix+w+7}" y="${cy+fs*.36}" ${FONT} font-size="${fs}" font-weight="600" fill="var(--ink)">${esc(o.name)}</text>`;
+}else{
+const w=fs*.82,h=fs*1.05,d=w*.32;s+=`<path d="M${ix+3} ${cy-h/2}h${w-d}l${d} ${d}v${h-d}h-${w}z" fill="var(--bg)" stroke="var(--mut)" stroke-width="1.1" stroke-linejoin="round"/>`;
+s+=`<text x="${ix+3+w+8}" y="${cy+fs*.36}" ${FONT} font-size="${fs*.95}" fill="var(--mut)">${esc(o.name)}</text>`;
+}
+if(o.size!=null)s+=o.size;
+return o.cls?`<g class="${o.cls}" style="${o.del!=null?`animation-delay:${o.del}s`:''}">${s}</g>`:s}
+const sizeTxt=(W,cy,t,fs,{fill='var(--mut)',w=400,cls='',del=null}={})=>`<text x="${W-10}" y="${cy+fs*.36}" text-anchor="end" ${FONT} font-size="${fs}" font-weight="${w}" fill="${fill}" class="${cls}" style="${del!=null?`animation-delay:${del}s`:''}">${esc(t)}</text>`;
+function drawFolders(W,H,m){
+if(!Object.keys(m).length){foldOpened=new Set();flyDone=0}
+const f=m.__fly,rows=[];
+(function walk(n,d){rows.push({t:'d',n,d});n.files.forEach(([nm,sz],k)=>rows.push({t:'f',nm,sz,d:d+1,p:n.name,k}));n.kids.forEach(c=>walk(c,d+1))})(FTREE,0);
+const top=22,RH=Math.min(24,(H-top-4)/rows.length),fs=Math.min(13.5,RH*.62);let o='';
+o+=`<text x="10" y="13" ${FONT} font-size="11" fill="var(--mut)">Name</text><text x="${W-10}" y="13" text-anchor="end" ${FONT} font-size="11" fill="var(--mut)">Size</text><line x1="0" x2="${W}" y1="${top-3}" y2="${top-3}" stroke="var(--rule)"/>`;
+const yOf={},fresh={};
+rows.forEach((r,i)=>{if(r.t==='d'){yOf[r.n.name]=top+i*RH;const s=m[r.n.name]||S0;fresh[r.n.name]=s.st!=='idle'&&!foldOpened.has(r.n.name)}});
+const flyNow=!!(f&&yOf[f.from]!=null&&yOf[f.to]!=null&&flyDone!==f.k);if(flyNow)flyDone=f.k;
+rows.forEach((r,i)=>{const y=top+i*RH,cy=y+RH/2;
+if(r.t==='f'){const s=m[r.p]||S0;const fr=fresh[r.p];
+o+=lvRow(W,y,RH,r.d,{name:r.nm,bg:fr?'var(--ask)':null,bgop:fr?.0:null,bgcls:fr?'lvflash':'',bgdel:fr?r.k*.45:null,
+size:sizeTxt(W,cy,r.sz+' MB',fs*.95,{fill:s.st==='idle'?'var(--mut)':'var(--ink)'})});return}
+const n=r.n,s=m[n.name]||S0,own=n.files.reduce((a,x)=>a+x[1],0),fr=fresh[n.name];
+const bg={ask:'var(--ask)',wait:'var(--ink)',ret:'var(--ans)',err:'var(--bad)'}[s.st];
+let size;
+if(s.st==='idle')size=sizeTxt(W,cy,'?',fs,{w:700});
+else if(s.st==='err')size=sizeTxt(W,cy,'!',fs,{fill:'var(--bad)',w:700});
+else if(s.st==='ret')size=sizeTxt(W,cy,s.v+' MB',fs,{fill:'var(--ans)',w:700});
+else if(fr){let run=0;size='';n.files.forEach(([,z],k)=>{run+=z;const last=k===n.files.length-1;size+=sizeTxt(W,cy,run+(n.kids.length?' + …':' MB'),fs,{fill:'var(--ask)',w:700,cls:last?'fcl':'fcf',del:k*.45+.25})})}
+else{const so=own+(s.cv||[]).reduce((a,v)=>a+(+v||0),0),col=s.st==='ask'?'var(--ask)':'var(--ink)',more=(s.cv||[]).length<n.kids.length;
+if(flyNow&&f.to===n.name)size=sizeTxt(W,cy,(so-(+f.v||0))+' + …',fs,{fill:col,w:700,cls:'fhold'})+sizeTxt(W,cy,so+(more?' + …':''),fs,{fill:col,w:700,cls:'fcl',del:.85});
+else size=sizeTxt(W,cy,so+(more?' + …':''),fs,{fill:col,w:700})}
+if(s.st!=='idle')foldOpened.add(n.name);
+o+=lvRow(W,y,RH,r.d,{folder:1,open:true,name:n.name,bg,bgop:s.st==='wait'?.07:s.st==='idle'?null:.14,accent:s.st==='idle'?null:bg,icon:s.st==='idle'?'var(--fig)':bg,size})});
+if(flyNow){const y1=yOf[f.from]+RH/2,y2=yOf[f.to]+RH/2,t='+'+f.v,w=t.length*8+14;
+o+=`<g class="ffly" style="--fx:0px;--fy:${y1-y2}px;animation-delay:.1s"><rect x="${W-10-w-56}" y="${y2-11}" width="${w}" height="22" rx="10" fill="var(--ans)"/>`+tx(W-10-56-w/2,y2+4.5,t,'font-size="13" font-weight="700" fill="#fff"')+'</g>'}
+return o}
+function drawMaze(W,H,m){
+const P={Start:[.5,0],A:[.25,1],B:[.75,1],A1:[.125,2],A2:[.375,2],B1:[.625,2],B2:[.875,2],Exit:[.625,3]};
+const E=[['Start','A'],['Start','B'],['A','A1'],['A','A2'],['B','B1'],['B','B2'],['B1','Exit']];
+const pos=n=>[P[n][0]*W,24+P[n][1]*(H-62)/3],found=s=>s.st==='ret'&&s.v!=='None',r=19;let o='';
+for(const[a,b] of E){const[x1,y1]=pos(a),[x2,y2]=pos(b);o+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="var(--rule)" stroke-width="12" stroke-linecap="round"/>`}
+for(const[a,b] of E){const sa=m[a]||S0,sb=m[b]||S0,[x1,y1]=pos(a),[x2,y2]=pos(b);
+const col=found(sa)&&found(sb)?'var(--ans)':(sb.st==='ask'||sb.st==='wait')?'var(--ask)':'';
+if(col)o+=`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${col}" stroke-width="5" stroke-linecap="round"/>`}
+for(const n in P){const s=m[n]||S0,[x,y]=pos(n),dead=s.st==='ret'&&s.v==='None';
+let f='var(--bg)',st='var(--rule)',t='var(--ink)',dash='';
+if(n==='Exit'&&s.st==='idle'){f='var(--ok)';st='var(--ok)';t='#fff'}
+if(s.st==='ask'){f=st='var(--ask)';t='#fff'}if(s.st==='wait'){f=st='var(--ink)';t='var(--bg)'}
+if(found(s)){f=st='var(--ans)';t='#fff'}if(s.st==='err'){f=st='var(--bad)';t='#fff'}
+if(dead){st='var(--bad)';t='var(--mut)';dash='stroke-dasharray="4 3"'}
+o+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${st}" stroke-width="2.5" ${dash}/>`+tx(x,y+4.5,n,`font-size="12" font-weight="700" fill="${t}"`);
+if(dead)o+=tx(x,y+r+15,s.k?'no exit':'dead end','font-size="12" fill="var(--bad)"');}
+return o}
+const BOXES=[1,[2,3],[4,[5]]];
+function drawBoxes(W,H,m){
+const NW=32,NH=40,PAD=8,GAP=7,TOP=14;
+const lay=v=>{if(typeof v==='number')return{v,w:NW,h:NH};const k=v.map(lay);return{v,k,w:PAD*2+k.reduce((a,c)=>a+c.w,0)+GAP*(k.length-1),h:Math.max(...k.map(c=>c.h))+PAD*2+TOP}};
+const L=lay(BOXES),sc=Math.min(1.35,(W-12)/L.w,(H-36)/L.h),ox=(W-L.w*sc)/2,oy=(H-L.h*sc)/2+10;let o='',pills='';
+const lab=v=>RT.repr(v);
+const draw=(n,x,cy)=>{const s=m[lab(n.v)]||S0,col=s.st==='idle'?null:FILL[s.st];
+if(n.k){const y=cy-n.h/2;
+o+=`<rect x="${x}" y="${y}" width="${n.w}" height="${n.h}" rx="9" fill="${col||'none'}" fill-opacity="${col?(s.st==='wait'?.06:.13):0}" stroke="${col||'var(--mut)'}" stroke-width="${col?2.2:1.5}"/>`;
+let cx=x+PAD;n.k.forEach(c=>{draw(c,cx,cy+TOP/2);cx+=c.w+GAP});
+const t=s.st==='ask'?'?':s.st==='ret'?'= '+s.v:s.st==='err'?'!':'';
+if(t){const w=t.length*7.5+14;pills+=`<rect x="${x+n.w/2-w/2}" y="${y-9}" width="${w}" height="18" rx="9" fill="${col}"/>`+tx(x+n.w/2,y+4.5,t,'font-size="11.5" font-weight="700" fill="#fff"')}}
+else{const y=cy-NH/2;o+=`<rect x="${x}" y="${y}" width="${NW}" height="${NH}" rx="6" fill="${col||'var(--bg)'}" stroke="${col||'var(--ink)'}" stroke-width="1.5"/>`+tx(x+NW/2,cy+6,n.v,`font-size="17" font-weight="700" fill="${col?'#fff':'var(--ink)'}"`)}};
+draw(L,0,L.h/2);
+return `<g transform="translate(${ox},${oy}) scale(${sc})">${o}${pills}</g>`}
+let introLast=-1;
+function drawFolderIntro(W,H,k){
+const fresh=introLast!==k,from=introLast;introLast=k;const A=c=>fresh?c:'';
+const R=[];
+R.push({d:0,folder:1,name:'My folder',open:k>=1,key:'top'});
+if(k>=1)[['a.txt',2],['b.jpg',3],['c.pdf',1]].forEach(([n,z],i)=>R.push({d:1,name:n,sz:z,key:'f'+i,newAt:1,del:.1+i*.35}));
+if(k>=2){R.push({d:1,folder:1,name:'Inside',open:true,key:'in',newAt:2,del:.3});
+if(k>=3)[['d.jpg',3],['e.txt',1]].forEach(([n,z],i)=>R.push({d:2,name:n,sz:z,key:'g'+i,newAt:3,del:.1+i*.3}));
+R.push({d:2,folder:1,name:'Deeper',open:k>=3,key:'deep',newAt:2,del:.9});
+if(k>=3)R.push({d:3,name:'f.pdf',sz:2,key:'h0',newAt:3,del:.8});}
+const top=22,RH=Math.min(34,(H-top-30)/Math.max(R.length,6)),fs=Math.min(15,RH*.55);let o='';
+o+=`<text x="10" y="13" ${FONT} font-size="11" fill="var(--mut)">Name</text><text x="${W-10}" y="13" text-anchor="end" ${FONT} font-size="11" fill="var(--mut)">Size</text><line x1="0" x2="${W}" y1="${top-3}" y2="${top-3}" stroke="var(--rule)"/>`;
+R.forEach((r,i)=>{const y=top+i*RH,cy=y+RH/2,isNew=fresh&&r.newAt===k;
+let size,bg=null,acc=null,icon=null;
+if(!r.folder)size=sizeTxt(W,cy,r.sz+' MB',fs*.95,{fill:'var(--ink)'});
+else if(r.key==='top'){
+if(k===0)size=sizeTxt(W,cy,'?',fs,{w:700});
+else if(k===1){bg=icon=acc='var(--ask)';size=fresh?[2,5,6].map((v,j)=>sizeTxt(W,cy,v+(j===2?' MB':''),fs,{fill:'var(--ask)',w:700,cls:j===2?'fcl':'fcf',del:.25+j*.35})).join(''):sizeTxt(W,cy,'6 MB',fs,{fill:'var(--ask)',w:700})}
+else if(k===2){bg=icon=acc='var(--ask)';size=sizeTxt(W,cy,'6 + ?',fs,{fill:'var(--ask)',w:700})}
+else{bg=icon=acc='var(--ink)';size=sizeTxt(W,cy,'6 + …',fs,{fill:'var(--ink)',w:700})}}
+else if(r.key==='in'){if(k===2)size=sizeTxt(W,cy,'?',fs,{w:700});else{bg=icon=acc='var(--ink)';size=fresh?sizeTxt(W,cy,'3',fs,{w:700,fill:'var(--ink)',cls:'fcf',del:.2})+sizeTxt(W,cy,'4 + …',fs,{w:700,fill:'var(--ink)',cls:'fcl',del:.55}):sizeTxt(W,cy,'4 + …',fs,{w:700,fill:'var(--ink)'})}}
+else if(r.key==='deep'){if(k===2)size=sizeTxt(W,cy,'?',fs,{w:700});else{bg=icon=acc='var(--ask)';size=sizeTxt(W,cy,'2 MB',fs,{w:700,fill:'var(--ask)',cls:A('fcl'),del:1.1})}}
+o+=lvRow(W,y,RH,r.d,{folder:r.folder,open:r.open,name:r.name,bg,bgop:bg==='var(--ink)'?.07:.14,accent:acc,icon,size,cls:isNew?'lvin':'',del:isNew?r.del:null});});
+if(k===1)o+=tx(W/2,top+R.length*RH+24,'2 + 3 + 1 = 6 MB',`font-size="14" fill="var(--mut)" class="${A('ifade')}" style="animation-delay:1.2s"`);
+if(k===3)o+=tx(W/2,top+R.length*RH+24,'Each folder counts its own files and asks the folders inside it.',`font-size="12.5" fill="var(--mut)"`);
+return o}
+const PIC={boxes:[drawBoxes,190],dolls:[drawDolls,230],folders:[drawFolders,330],maze:[drawMaze,270]};
+function stateMap(nodes){const pr={idle:0,ret:1,wait:2,ask:3,err:4},m={};
+for(const n of nodes){const s=m[n.a]||(m[n.a]={st:'idle',v:'',c:0,k:0});s.c++;if(n.kids)s.k=1;if(n.st==='ret')s.v=n.v;s.cv=n.cv;if(pr[n.st]>=pr[s.st]||s.st==='ret')s.st=pr[n.st]>=pr[s.st]?n.st:s.st}
+return m}
+let runMap={};
+function drawPic(m){const svg=$('pic'),l=LV[cur],W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const Hn=PIC[l.pic][1];
+if(part==='intro'&&INTRO[l.id]){svg.removeAttribute('viewBox');svg.innerHTML=drawFolderIntro(W,H,ii);return}
+if(H<Hn-4){const Wd=W*Hn/H;svg.setAttribute('viewBox',`0 0 ${Wd} ${Hn}`);svg.innerHTML=PIC[l.pic][0](Wd,Hn,m,l)}else{svg.removeAttribute('viewBox');svg.innerHTML=PIC[l.pic][0](W,H,m,l)}}
+const picRO=new ResizeObserver(()=>{if(SCR[scr].lv!=null)drawPic(runMap)});picRO.observe($('pic'));
+const CODEH={dolls:130,folders:215,maze:140,boxes:96};
+function setupPic(){const l=LV[cur];$('pic').parentNode.style.height=PIC[l.pic][1]+'px';$('pic').parentNode.style.setProperty('--ch',CODEH[l.pic]+'px');runMap={};drawPic({})}
+let ev=[],ei=0,ptimer=null,result=null;
+function stopRun(){clearInterval(ptimer);ptimer=null;pause()}
+function nodesUpTo(k){
+const nodes=[],stack=[];let lastRet=null;
+for(let i=0;i<k;i++){const e=ev[i];
+if(e.t==='call'){const n={a:e.a,d:e.d,st:'ask',v:'',kids:0,cv:[]};if(stack.length)stack[stack.length-1].kids++;stack.forEach(m=>m.st='wait');nodes.push(n);stack.push(n)}
+else{const n=stack.pop();n.st='ret';n.v=e.v;lastRet=n;if(stack.length){stack[stack.length-1].st='ask';stack[stack.length-1].cv.push(e.v)}}}
+return{nodes,stack,lastRet};}
+function renderRun(noHl){
+const {nodes,stack,lastRet}=nodesUpTo(ei),done=ei>=ev.length;
+if(done&&result.stage==='error'&&stack.length)stack[stack.length-1].st='err';
+runMap=stateMap(nodes);
+if(LV[cur].pic==='folders'&&ei>0&&ev[ei-1].t==='ret'&&lastRet&&stack.length)runMap.__fly={from:lastRet.a,to:stack[stack.length-1].a,v:lastRet.v,k:ei};
+drawPic(runMap);
+const e=ev[ei-1];
+if(e){const node=e.t==='call'?nodes[nodes.length-1]:lastRet,par=e.t==='call'?(stack.length>1?stack[stack.length-2]:null):null;
+if(!noHl){const vw=frameView(e,par,node);hl=vw.cur>=0?Object.assign(vw,{kind:e.t==='call'?'ask':'ans'}):null}}
+if(!noHl)renderCode();
+if(done&&!noHl)finish();else renderNav();}
+function finish(){
+stopRun();const r=result,l=LV[cur];
+const all=r.tests.length>0&&r.tests.every(t=>t.ok),pass=r.tests.filter(t=>t.ok).length;
+let h;
+let award=0;
+if(all){if(store.pts[l.id]==null){award=worth(store.tries[l.id]||0);store.pts[l.id]=award}
+const tr=(store.tries[l.id]||0)+1,lab=['first try','second try','third try'][tr-1]||`try ${tr}`;
+h=`<h3>It works${award?`<span class="ptsline">+${award} points</span>`:''}</h3><p>${esc(l.done)}</p><p class="ck">${award?`Solved on the ${lab}. `:''}All ${r.tests.length} checks pass.</p>`;phase='pass';store.done[l.id]=true;save();renderProg()}
+else{const ws=picks.map((b,k)=>b!==l.answer[k]&&l.blocks[b]&&l.blocks[b].why?l.blocks[b].why:null);
+let wrong=ws.find(Boolean);
+const first=r.tests.find(t=>!t.ok);
+const why=wrong||r.hint||(r.notes||[])[0]||'Watch the picture. Where does it go wrong?';
+h=`<h3>Not quite</h3>${(r.stage==='error'||r.stage==='syntax')&&!wrong?`<p>${esc(r.error)}.</p>`:''}<p>${esc(why)}</p>${first?`<p class="ck">${esc(first.desc)}: expected <code>${esc(first.want)}</code>, ${/^It /.test(first.got)?'but '+esc(first.got.replace(/^It/,'it')):'got <code>'+esc(first.got)+'</code>'}. ${pass} of ${r.tests.length} checks pass.</p>`:''}`;
+if(store.pts[l.id]==null){store.tries[l.id]=(store.tries[l.id]||0)+1;save();h+=`<p class="ck">Next try is worth ${worth(store.tries[l.id])} points.</p>`}
+phase='fail'}
+$('out').className='out '+(all?'good':'bad');$('out').innerHTML=h;$('out').hidden=false;renderNav();
+setTitle();if(award)setTimeout(()=>flyPoints(award,$('out')),250);}
+let DS=[],di=0;
+function buildSteps(){DS=[];const last={};
+for(let i=1;i<=ev.length;i++){const e=ev[i-1],{nodes,stack,lastRet}=nodesUpTo(i);
+const node=e.t==='call'?nodes[nodes.length-1]:lastRet,par=e.t==='call'?(stack.length>1?stack[stack.length-2]:null):null;
+const vw=frameView(e,par,node),kind=e.t==='call'?'ask':'ans';
+const fid=nodes.indexOf(e.t==='call'?(par||node):lastRet);
+const tr=vw.trail.concat(vw.trail.includes(vw.cur)?[]:[vw.cur]);
+const seen=last[fid];let from=0;
+if(seen!=null){const k=tr.indexOf(seen);from=k>=0?k+1:0}
+let lines=tr.slice(from);if(!lines.length||lines[lines.length-1]!==vw.cur)lines.push(vw.cur);
+const PN={dolls:'doll',folders:'folder',maze:'spot',build:'box'}[LV[cur].id],fa=nodes[fid]?nodes[fid].a:'';
+lines.forEach((ln,j)=>{const fin=j===lines.length-1;DS.push({ei:fin?i:i-1,hl:{trail:tr.slice(0,tr.indexOf(ln)),cur:ln,ann:fin?vw.ann:(ln===0&&PN?`${PN} = ${fa}`:''),kind}})});
+last[fid]=vw.cur;
+if(e.t==='ret'&&stack.length){const pf=nodes.indexOf(stack[stack.length-1]),ln=last[pf];
+if(ln!=null)DS.push({ei:i,hl:{trail:[],cur:ln,ann:`back in ${LV[cur].fname}(${stack[stack.length-1].a}): got ${e.v}`,kind:'ans'}})}}
+}
+function showStep(){const s=DS[di];ei=s.ei;renderRun(true);hl=Object.assign({},s.hl);renderCode();
+$('dPos').textContent=`Step ${di+1} of ${DS.length}`;$('dBack').disabled=di===0;renderNav();
+const c=$('code').querySelector('.cl.hl-ask,.cl.hl-ans');if(c){const r=c.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-150)c.scrollIntoView({block:'center',behavior:'smooth'})}}
+function stepRun(){if(di<DS.length-1){di++;showStep()}else{ei=ev.length;$('dbg').hidden=true;renderRun()}}
+function stepBack(){if(di>0){di--;showStep()}}
+let playT=null;
+function setPlayBtn(){const on=!!playT;[$('dCont'),$('lCont')].forEach(b=>{b.textContent=on?'Pause ❚❚':'Play ▶';b.setAttribute('aria-label',on?'Pause':'Play')})}
+function pause(){if(playT){clearInterval(playT);playT=null}setPlayBtn()}
+function playCode(){if(playT)return pause();playT=setInterval(()=>{if(phase!=='run'){pause();return}stepRun();if(phase!=='run')pause()},Math.max(90,Math.min(400,5000/Math.max(1,DS.length))));setPlayBtn()}
+function playLine(){if(playT)return pause();if(si>=STEPS.length-1)return;playT=setInterval(()=>{if(SCR[scr].el!=='s-line'||si>=STEPS.length-1){pause();return}if(!merging)lineNext();if(si>=STEPS.length-1)pause()},550);setPlayBtn()}
+$('dStep').onclick=()=>{pause();stepRun()};$('dBack').onclick=()=>{pause();stepBack()};$('dCont').onclick=()=>playCode();
+function retry(){$('dbg').hidden=true;hl=null;renderCode();phase='pick';$('s-ex').classList.remove('running');$('out').hidden=true;runMap={};drawPic({});renderNav();$('code').scrollIntoView({behavior:'smooth',block:'center'})}
+function run(){
+const l=LV[cur],code=assemble(l,picks);
+try{result=RT.run(l.id,picks,code)}
+catch(e){result={stage:'syntax',error:'Something went wrong',hint:'',events:[],tests:[]}}
+if(result.stage==='syntax'||result.stage==='missing'){result.tests=result.tests||[];ev=[];ei=0;phase='run';finish();return}
+startRun()}
+function startRun(){
+ev=result.events||[];
+if(result.stage==='error'&&ev.length>12)ev=ev.slice(0,12);
+phase='run';$('s-ex').classList.add('running');$('out').hidden=true;
+window.scrollTo({top:0,behavior:'smooth'});
+if(!ev.length){ei=0;renderRun();return}
+buildSteps();di=0;$('dbg').hidden=false;showStep();}
+function fitMain(){const r=document.documentElement.style,h=document.querySelector('header'),f=document.querySelector('footer.nav');
+r.setProperty('--vh',innerHeight+'px');r.setProperty('--chrome',((h?h.offsetHeight:0)+(f?f.offsetHeight:0))+'px')}
+fitMain();addEventListener('resize',fitMain);if(window.visualViewport)visualViewport.addEventListener('resize',fitMain);
+showScore(false);
+go(canEnter(store.scr|0)?store.scr|0:0);
+}</script></body></html>
